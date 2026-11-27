@@ -27,5 +27,5 @@ course and reading tracks. Set up per [`prompts/001-hobby-setup.md`](../prompts/
 
 | Subject | Plan | Status |
 |---|---|---|
-| Economy & Finance | [`economy-and-finance/plan.md`](economy-and-finance/plan.md) | 🔵 E01–E07 ✅ finalized; E08 §1–§2 ✅ |
+| Economy & Finance | [`economy-and-finance/plan.md`](economy-and-finance/plan.md) | 🔵 E01–E07 ✅ finalized; E08 §1–§2 ✅; E08 §3 (valuation basics) prepared |
 | Game Theory & Strategic Interaction | [`game-theory/plan.md`](game-theory/plan.md) | 🔵 plan ready, no sections yet |
