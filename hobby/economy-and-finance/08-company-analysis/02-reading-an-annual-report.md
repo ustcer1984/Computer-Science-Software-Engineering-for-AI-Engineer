@@ -6,8 +6,8 @@
 > section gives every line of a statement the same two reference points: **its share of the whole** (common
 > size) and **its own past** (trend). It then takes the whole report apart, part by part, and sets out how to
 > read one company across ten years and against its peers, not one report on its own.
-> **Status:** 🔵 **PREPARED 2026-11-14** — body drafted, awaiting your read; **§11 Applied** will be added once
-> you have driven the session Q&A. Math in LaTeX, quantitative relationships drawn as real computed figures
+> **Status:** ✅ **FINALIZED 2026-11-28** (body prepared 2026-11-14). You read it with no questions, so the body
+> stands as prepared and there is no Applied section. Math in LaTeX, quantitative relationships drawn as real computed figures
 > (all four from filed Form 10-K figures), key terms glossed in 中文 (大陆/台灣), per
 > [`../../../agent-docs/authoring-conventions.md`](../../../agent-docs/authoring-conventions.md).
 
@@ -995,7 +995,7 @@ reporting says 同比 for year over year, Taiwan's says 年增率.
 ---
 
 ### What's next
-🔵 **PREPARED 2026-11-14.** You can now give every number in a report its two denominators: common-size a
+✅ **FINALIZED 2026-11-28.** You can now give every number in a report its two denominators: common-size a
 statement and compare rungs, not lines, across companies; index a series, read it on a log scale, and quote a
 compound growth rate with its years; spot a base effect; check linked lines and treat a gap as a question with a
 watch list attached; recognise the things that break a trend and build a series from the latest filing for each
@@ -1005,5 +1005,3 @@ annual report knowing what it adds and what it lacks.
 Next, **E08 §3 — valuation basics**: putting the market price next to the statements for the first time —
 price-to-earnings and enterprise value to EBITDA (earnings before interest, tax, depreciation and amortisation), what a discounted cash flow is really assuming, and why price
 and value are different things.
-
-Read this one and bring any questions. **§11 Applied** will be added from that session.
