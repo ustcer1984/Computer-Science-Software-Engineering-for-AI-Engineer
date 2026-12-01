@@ -1,0 +1,51 @@
+PostgreSQL postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)
+
+== A. commit latency of a one-row INSERT (autocommit), p50 / p99 ms
+RTT   0 ms  synchronous_commit=off           p50    0.067  p99    0.161  (n=400)
+RTT   0 ms  synchronous_commit=local         p50    0.478  p99    0.651  (n=400)
+RTT   0 ms  synchronous_commit=remote_write  p50    0.486  p99    0.642  (n=400)
+RTT   0 ms  synchronous_commit=on            p50    0.752  p99    0.953  (n=400)
+RTT   0 ms  synchronous_commit=remote_apply  p50    0.760  p99    1.261  (n=400)
+RTT   2 ms  synchronous_commit=off           p50    0.059  p99    0.186  (n=400)
+RTT   2 ms  synchronous_commit=local         p50    0.383  p99    0.577  (n=400)
+RTT   2 ms  synchronous_commit=remote_write  p50    2.516  p99    2.907  (n=400)
+RTT   2 ms  synchronous_commit=on            p50    2.798  p99    3.162  (n=400)
+RTT   2 ms  synchronous_commit=remote_apply  p50    2.842  p99    3.496  (n=400)
+RTT  70 ms  synchronous_commit=off           p50    0.089  p99    0.211  (n=60)
+RTT  70 ms  synchronous_commit=local         p50    0.369  p99    0.428  (n=60)
+RTT  70 ms  synchronous_commit=remote_write  p50   71.260  p99   71.961  (n=60)
+RTT  70 ms  synchronous_commit=on            p50   71.812  p99   72.276  (n=60)
+RTT  70 ms  synchronous_commit=remote_apply  p50   71.728  p99   72.365  (n=60)
+
+== B. read your own write on the replica, immediately after the primary acknowledged the commit
+RTT   0 ms  synchronous_commit=local         missing on first read: 299/300 (100%); when missing, visible after p50 0.35 ms, max 1.02 ms
+RTT   0 ms  synchronous_commit=on            missing on first read: 0/300 (0%)
+RTT   0 ms  synchronous_commit=remote_apply  missing on first read: 0/300 (0%)
+RTT   2 ms  synchronous_commit=local         missing on first read: 300/300 (100%); when missing, visible after p50 1.38 ms, max 5.60 ms
+RTT   2 ms  synchronous_commit=on            missing on first read: 0/300 (0%)
+RTT   2 ms  synchronous_commit=remote_apply  missing on first read: 0/300 (0%)
+RTT  70 ms  synchronous_commit=local         missing on first read: 60/60 (100%); when missing, visible after p50 35.41 ms, max 35.64 ms
+RTT  70 ms  synchronous_commit=on            missing on first read: 0/60 (0%)
+RTT  70 ms  synchronous_commit=remote_apply  missing on first read: 0/60 (0%)
+
+== C. failover: 4 writers for 3 s, then SIGKILL the primary and promote the replica
+RTT   2 ms  synchronous_commit=local         acknowledged  16520  lost after failover     0  on the new primary but never acknowledged 0
+RTT   2 ms  synchronous_commit=local         acknowledged  16642  lost after failover     0  on the new primary but never acknowledged 0
+RTT   2 ms  synchronous_commit=local         acknowledged  16577  lost after failover     0  on the new primary but never acknowledged 0
+RTT  70 ms  synchronous_commit=local         acknowledged  19320  lost after failover    90  on the new primary but never acknowledged 0
+RTT  70 ms  synchronous_commit=local         acknowledged  19637  lost after failover    81  on the new primary but never acknowledged 0
+RTT  70 ms  synchronous_commit=local         acknowledged  19719  lost after failover    90  on the new primary but never acknowledged 0
+RTT   2 ms  synchronous_commit=on            acknowledged   4179  lost after failover     0  on the new primary but never acknowledged 4
+RTT   2 ms  synchronous_commit=on            acknowledged   4185  lost after failover     0  on the new primary but never acknowledged 3
+RTT   2 ms  synchronous_commit=on            acknowledged   4196  lost after failover     0  on the new primary but never acknowledged 4
+RTT  70 ms  synchronous_commit=on            acknowledged    160  lost after failover     0  on the new primary but never acknowledged 4
+RTT  70 ms  synchronous_commit=on            acknowledged    160  lost after failover     0  on the new primary but never acknowledged 4
+RTT  70 ms  synchronous_commit=on            acknowledged    160  lost after failover     0  on the new primary but never acknowledged 4
+
+== D. synchronous_commit=on, replica frozen (docker pause)
+after 10 s, with statement_timeout = 3s, the INSERT is still waiting: wait_event SyncRep, running 10 s
+rows with writer=42 visible to another session on the primary while it waits: 0
+after pg_cancel_backend: the INSERT returned normally after 10.01 s
+  server notice to the client: WARNING: canceling wait for synchronous replication due to user request
+rows with writer=42 visible on the primary afterwards: 1
+the same INSERT with synchronous_commit=local: 1.36 ms

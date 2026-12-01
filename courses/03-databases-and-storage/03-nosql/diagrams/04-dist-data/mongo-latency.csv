@@ -1,0 +1,16 @@
+rtt_ms,operation,p50_ms
+0,insert w:1,0.373
+0,insert w:majority,0.865
+0,read local,0.12
+0,read majority,0.115
+0,read linearizable,0.885
+2,insert w:1,0.294
+2,insert w:majority,2.906
+2,read local,0.118
+2,read majority,0.12
+2,read linearizable,3.04
+70,insert w:1,0.242
+70,insert w:majority,72.194
+70,read local,0.154
+70,read majority,0.157
+70,read linearizable,72.232

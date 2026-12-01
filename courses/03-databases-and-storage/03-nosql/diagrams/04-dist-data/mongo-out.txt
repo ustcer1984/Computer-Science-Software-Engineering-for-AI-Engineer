@@ -1,0 +1,37 @@
+MongoDB db version v8.2.12
+
+== A. one insert / one read by _id on the primary, p50 ms
+RTT   0 ms  insert w:1         p50    0.373
+RTT   0 ms  insert w:majority  p50    0.865
+RTT   0 ms  read local         p50    0.120
+RTT   0 ms  read majority      p50    0.115
+RTT   0 ms  read linearizable  p50    0.885
+RTT   2 ms  insert w:1         p50    0.294
+RTT   2 ms  insert w:majority  p50    2.906
+RTT   2 ms  read local         p50    0.118
+RTT   2 ms  read majority      p50    0.120
+RTT   2 ms  read linearizable  p50    3.040
+RTT  70 ms  insert w:1         p50    0.242
+RTT  70 ms  insert w:majority  p50   72.194
+RTT  70 ms  read local         p50    0.154
+RTT  70 ms  read majority      p50    0.157
+RTT  70 ms  read linearizable  p50   72.232
+
+== B. partition: m1 (primary) cut off from m2 and m3
+partition at t = 0 s
+t =  10.6 s  m1 stepped down (no longer writable primary)
+t =  21.3 s  m3 is primary; counter set to 1 there (w:majority)
+t =  25.0 s  read counter: m1 says 0, m3 says 1
+t =  30.0 s  read counter: m1 says 0, m3 says 1
+t =  35.1 s  read counter: m1 says 0, m3 says 1
+w1    acknowledged before the partition  187, during it  990, failed or timed out during it 2768
+wmaj  acknowledged before the partition  174, during it   29, failed or timed out during it 1842
+healed at t = 40.2 s
+m1 rejoined as a secondary and caught up 3.2 s after healing
+w1    acknowledged in total 1177; missing after the heal:  959
+wmaj  acknowledged in total  203; missing after the heal:    0
+m1 rollback directory: /data/db/rollback:
+267f4b0e-2bdd-459c-a353-d1d093fedac7
+local.oplog.rs
+
+/data/db/rollback/267f4b0e-2bdd-459c-a353-d1d093fedac7:

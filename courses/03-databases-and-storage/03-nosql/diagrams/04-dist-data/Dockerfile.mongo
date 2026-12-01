@@ -1,0 +1,3 @@
+# mongo:8.2 plus iproute2, so tc netem can add delay or drop packets between containers
+FROM mongo:8.2
+RUN apt-get update && apt-get install -y --no-install-recommends iproute2 && rm -rf /var/lib/apt/lists/*

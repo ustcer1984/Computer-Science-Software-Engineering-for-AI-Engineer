@@ -1,0 +1,24 @@
+
+== A. 4 nodes -> 5 nodes, 1,000,000 keys
+hash mod N                 moved  79.9%   busiest node / mean: 4 nodes 1.00, 5 nodes 1.00
+ring, 1 point per node     moved  51.5%   busiest node / mean: 4 nodes 2.43, 5 nodes 2.57
+ring, 256 points per node  moved  20.6%   busiest node / mean: 4 nodes 1.07, 5 nodes 1.05
+1,024 fixed slots          moved  20.0%   busiest node / mean: 4 nodes 1.00, 5 nodes 1.00
+(ideal: 20.0% moved, every node 1.00)
+
+== B. §3's graph split over P machines
+P =  4  hash of user id  edges crossing machines  75.0%   biggest machine / mean 1.00   3-hop reach: machines asked (median of 20) 4/4, neighbour lists read remotely 74%
+P =  4  by city          edges crossing machines  37.4%   biggest machine / mean 1.00   3-hop reach: machines asked (median of 20) 4/4, neighbour lists read remotely 53%
+P = 16  hash of user id  edges crossing machines  93.8%   biggest machine / mean 1.01   3-hop reach: machines asked (median of 20) 16/16, neighbour lists read remotely 92%
+P = 16  by city          edges crossing machines  45.3%   biggest machine / mean 3.56   3-hop reach: machines asked (median of 20) 15/16, neighbour lists read remotely 65%
+
+== C. scatter-gather: wait for the slowest of n shards
+one lookup, measured: p50 0.050 ms, p99 0.101 ms, p99.9 0.152 ms (n = 20000)
+fan-out   1: p50 0.050 ms  p99 0.102 ms   requests that hit at least one shard's p99:  1.0%
+fan-out   2: p50 0.056 ms  p99 0.119 ms   requests that hit at least one shard's p99:  2.0%
+fan-out   4: p50 0.062 ms  p99 0.135 ms   requests that hit at least one shard's p99:  3.9%
+fan-out   8: p50 0.067 ms  p99 0.147 ms   requests that hit at least one shard's p99:  7.7%
+fan-out  16: p50 0.075 ms  p99 0.164 ms   requests that hit at least one shard's p99: 14.9%
+fan-out  32: p50 0.086 ms  p99 0.175 ms   requests that hit at least one shard's p99: 27.5%
+fan-out  64: p50 0.100 ms  p99 0.195 ms   requests that hit at least one shard's p99: 47.4%
+fan-out 128: p50 0.117 ms  p99 0.237 ms   requests that hit at least one shard's p99: 72.4%
