@@ -1,0 +1,35 @@
+Fixed cost per call, 2026-12-01. Neo4j 2026.10.2 Community, Memgraph 3.7.1, PostgreSQL 18.6, Apache AGE 1.6.0 on
+PostgreSQL 17.7, FalkorDB 6.2.1 (module version 60201, on Valkey 9.2.0) — all in Docker on one laptop, client in the host's Python 3.12:
+neo4j 6.4.1 (pure Python), psycopg 3.3.9 (libpq, C), redis-py 8.2.0. Every server warm (run after reach_bench.py).
+
+5 runs x 2000 calls after 500 warm-up calls; p50/p99 = median over runs
+method                   p50 ms   p99 ms  mean ms  client CPU us  call
+neo4j_autocommit          0.215    0.519    0.239          163.9  session.run('RETURN 1'), auto-commit transaction
+neo4j_in_tx               0.172    0.386    0.189          134.3  tx.run('RETURN 1'), many statements in one open transaction
+neo4j_execute_query       0.346    0.786    0.377          271.1  driver.execute_query('RETURN 1'), managed transaction per call
+memgraph_autocommit       0.152    0.322    0.161          133.3  session.run('RETURN 1'), auto-commit transaction
+memgraph_in_tx            0.133    0.327    0.179          154.3  tx.run('RETURN 1'), many statements in one open transaction
+memgraph_execute_query    0.267    0.570    0.290          246.3  driver.execute_query('RETURN 1'), managed transaction per call
+pg18_select               0.044    0.070    0.046           21.7  SELECT 1, autocommit
+age_select                0.041    0.085    0.042           19.8  SELECT 1 on the same PostgreSQL 17 server
+age_cypher                0.042    0.067    0.042           18.1  SELECT * FROM cypher('social', $$ RETURN 1 $$) AS (x agtype)
+falkor_ping               0.042    0.081    0.043           23.3  PING (no query at all)
+falkor_query              0.075    0.179    0.080           35.9  GRAPH.QUERY social 'RETURN 1'
+falkor_ro_query           0.073    0.179    0.077           33.7  GRAPH.RO_QUERY social 'RETURN 1'
+inprocess_neighbours      0.000    0.000    0.000            0.3  col[indptr[u]:indptr[u+1]] on numpy arrays in this process
+
+--- the same driver with the neo4j-rust-ext 6.4.1.0 package installed (Rust PackStream codec)
+neo4j_autocommit          0.179    0.405    0.196          123.0  session.run('RETURN 1'), auto-commit transaction
+neo4j_in_tx               0.147    0.361    0.166          113.9  tx.run('RETURN 1'), many statements in one open transaction
+neo4j_execute_query       0.324    0.730    0.353          249.3  driver.execute_query('RETURN 1'), managed transaction per call
+memgraph_autocommit       0.131    0.353    0.144          119.8  session.run('RETURN 1'), auto-commit transaction
+memgraph_in_tx            0.111    0.237    0.126          105.2  tx.run('RETURN 1'), many statements in one open transaction
+memgraph_execute_query    0.244    0.552    0.269          223.7  driver.execute_query('RETURN 1'), managed transaction per call
+
+k-hop reach, p50/p99 ms over 5 runs x 400 calls (20 starts in turn) after 2,000 warm-up calls
+k=1 neo4j_bfs  p50 0.229  p99 0.458
+k=1 pg_cte     p50 0.057  p99 0.107
+k=2 neo4j_bfs  p50 0.314  p99 0.521
+k=2 pg_cte     p50 0.101  p99 0.211
+k=3 neo4j_bfs  p50 0.623  p99 1.096
+k=3 pg_cte     p50 0.577  p99 1.634

@@ -24,6 +24,7 @@ from common import NEO4J_URI, PG_DSN, N_USERS, build_graph, timed
 STARTS = random.Random(11).sample(range(N_USERS), 20)
 DEPTHS = range(1, 7)
 PATH_LIMIT_DEPTH = 6
+WARM_S = 2.0  # seconds of extra warm-up per method and depth (added 2026-12-01; the first run had 20 calls)
 
 CTE_SET = """
 WITH RECURSIVE r(id, d) AS (
@@ -74,15 +75,20 @@ def main():
     indptr, col = csr_arrays()
     print(f"CSR built in {time.time() - t:.1f}s: indptr {indptr.nbytes / 2**20:.1f} MiB + col {col.nbytes / 2**20:.1f} MiB")
 
-    # fixed cost per call
-    p50, _ = timed(lambda i: ns.run("RETURN 1").consume(), 300)
-    print(f"empty round trip: Neo4j RETURN 1 p50 {p50:.3f} ms", end="; ")
-    p50, _ = timed(lambda i: pg.execute("SELECT 1").fetchone(), 300)
-    print(f"PostgreSQL SELECT 1 p50 {p50:.3f} ms")
-
     # warm both caches with a full pass over the edges
     d.execute_query("MATCH (:User)-[r:FOLLOWS]->() RETURN count(r)")
     pg.execute("SELECT count(*) FROM follows").fetchone()
+
+    # fixed cost per call, after 3,000 warm-up calls. The first version measured 300 calls straight after connecting
+    # to a freshly started Neo4j and got 0.34 ms: the JVM had not yet compiled the hot code paths. Warm, it is about
+    # 0.2 ms (fixed_cost_bench.py, Table 8 of the section).
+    for _ in range(3000):
+        ns.run("RETURN 1").consume()
+        pg.execute("SELECT 1").fetchone()
+    p50, _ = timed(lambda i: ns.run("RETURN 1").consume(), 2000)
+    print(f"empty round trip: Neo4j RETURN 1 p50 {p50:.3f} ms", end="; ")
+    p50, _ = timed(lambda i: pg.execute("SELECT 1").fetchone(), 2000)
+    print(f"PostgreSQL SELECT 1 p50 {p50:.3f} ms")
     pg.execute("SELECT count(*) FROM (SELECT src FROM follows ORDER BY src, dst) x").fetchone()
 
     rows = []
@@ -104,6 +110,10 @@ def main():
         reached = [methods["neo4j_bfs"](s) for s in STARTS]
         for name, fn in methods.items():
             out = [fn(s) for s in STARTS]  # warm, and check the answers
+            t0, i = time.perf_counter(), 0
+            while time.perf_counter() - t0 < WARM_S:  # keep warming for WARM_S seconds (JIT, caches)
+                fn(STARTS[i % len(STARTS)])
+                i += 1
             if name not in ("neo4j_paths", "pg_paths"):
                 assert out == reached, (name, k, out[:3], reached[:3])
             p50, p99 = timed(lambda i: fn(STARTS[i % len(STARTS)]), 3 * len(STARTS))

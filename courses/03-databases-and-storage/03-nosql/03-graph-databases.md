@@ -1,17 +1,22 @@
 # M03 · Ch3 · §3 — Graph databases: Neo4j and PostgreSQL recursive queries
 
-> **Module:** Databases & Storage (from first principles) > **Chapter:** Graph, document and key-value databases —
-their data models and internal design, when each beats a > relational database, and the CAP (consistency,
-availability, partition tolerance) trade-off > **Section:** A **graph database** stores relationships as first-class
-records and is built to follow them many steps > deep: "who can this user reach in four hops?", "what is the shortest
-chain between these two accounts?". **Neo4j** is > the best-known one. PostgreSQL can hold the same graph as an edge
-table and walk it with a recursive query. This > section asks the question you will actually face: when does a graph
-database beat an edge table, by how much, and > why? It measures storage, k-hop reach at depths 1 to 6, shortest
-paths, accounts with very many followers, and > whole-graph questions on one graph of 1,000,000 users and 9,973,434
-follow edges. Neo4j 2026.10.2 Community and > PostgreSQL 18.6 ran on one laptop; the scripts are committed in
-`diagrams/03-graph-data/`. > **Status:** 🔵 PREPARED 2026-11-20 — body written, awaiting your read and the Q&A. >
-**Prerequisites:** **Ch1 §3** (query plans, nested loop and hash joins), **Ch1 §4** (B-tree indexes), **Ch3 §1** >
-(access-pattern-first design) and **Ch3 §2** (the "MongoDB, a `jsonb` column, or plain columns?" framing).
+> **Module:** Databases & Storage (from first principles)
+> **Chapter:** Graph, document and key-value databases — their data models and internal design, when each beats a
+> relational database, and the CAP (consistency, availability, partition tolerance) trade-off
+> **Section:** A **graph database** stores relationships as first-class records and is built to follow them many steps
+> deep: "who can this user reach in four hops?", "what is the shortest chain between these two accounts?". **Neo4j** is
+> the best-known one. PostgreSQL can hold the same graph as an edge table and walk it with a recursive query. This
+> section asks the question you will actually face: when does a graph database beat an edge table, by how much, and
+> why? It measures storage, k-hop reach at depths 1 to 6, shortest paths, accounts with very many followers, and
+> whole-graph questions on one graph of 1,000,000 users and 9,973,434 follow edges. Neo4j 2026.10.2 Community and
+> PostgreSQL 18.6 ran on one laptop; the scripts are committed in `diagrams/03-graph-data/`.
+> **Status:** ✅ finalized 2026-12-01 (body prepared 2026-11-20). Your question, what Neo4j's fixed cost per call is
+> and whether every graph database has one, is answered in §11 (Tables 8 and 9). Answering it showed that the first
+> run had measured Neo4j before its JVM (Java virtual machine) warmed up. The k-hop numbers in §1, §3, §7 and §9 and
+> Figure 2 now come from a warm re-run: the empty call costs 0.20 ms, not 0.34 ms, and PostgreSQL is faster at one and
+> two hops and tied at three.
+> **Prerequisites:** **Ch1 §3** (query plans, nested loop and hash joins), **Ch1 §4** (B-tree indexes), **Ch3 §1**
+> (access-pattern-first design) and **Ch3 §2** (the "MongoDB, a `jsonb` column, or plain columns?" framing).
 
 **Estimated study time:** 3 hours including the hands-on.
 
@@ -26,13 +31,13 @@ database can, because every step is a pointer. That claim has a real mechanism b
 how big the effect is, and which other effects are bigger:
 
 - **On deep traversals Neo4j was faster, by a small factor, not by orders of magnitude.** Counting everyone a user can
-  reach in six hops (about 360,000 users) took 245 ms in Neo4j and 380 ms in a PostgreSQL recursive query. At one to
-  three hops PostgreSQL was faster, because each Neo4j call has a fixed cost of about 0.3 ms. The size of the answer
-  dominated both: each extra hop multiplied the work by six to ten.
+  reach in six hops (about 360,000 users) took 260 ms in Neo4j and 408 ms in a PostgreSQL recursive query. At one and
+  two hops PostgreSQL was faster, because each Neo4j call has a fixed cost of about 0.2 ms (§11); at three they tied.
+  The size of the answer dominated both: each extra hop multiplied the work by six to ten.
 - **The algorithm mattered more than the storage.** Neo4j found a shortest path between two random users (median
   length 7) in 1.5 ms. PostgreSQL running the same algorithm, a search from both ends at once, took 9.8 ms. PostgreSQL
   searching from one end only took 2.7 seconds, because it had to explore most of the graph first.
-- **The same graph as two arrays inside the application answered the six-hop question in 60 ms**, 4× faster than
+- **The same graph as two arrays inside the application answered the six-hop question in 67 ms**, 4× faster than
   Neo4j, in 46 MB of memory. For analysis rather than serving, a graph library may beat both databases.
 
 The pitch is the same as §1 and §2: inside each system first, then measurements, then a choosing table and the
@@ -296,7 +301,7 @@ random users and $k$ from 1 to 6, in five ways (`reach_bench.py`):
   deduplicating costs.
 - **CSR in the application**: the whole graph as two numpy arrays in the Python process, and a BFS over them.
 
-![Two panels. Panel (a), a bar chart on a log scale of distinct users reached by hops: 9 at 1 hop, 98 at 2, 918 at 3, 7,995 at 4, 62,064 at 5, 359,596 at 6. Panel (b), p50 latency in milliseconds on a log scale by hops for four methods. Neo4j: 0.40, 0.55, 0.91, 4.3, 30 and 245. PostgreSQL recursive CTE: 0.08, 0.13, 0.55, 4.9, 46 and 380. PostgreSQL PL/pgSQL BFS: 1.7, 2.1, 3.9, 15.5, 116 and 819. Numpy arrays in the application: 0.26, 0.30, 0.37, 1.5, 7.2 and 60.](diagrams/03-graph-fig2.svg)
+![Two panels. Panel (a), a bar chart on a log scale of distinct users reached by hops: 9 at 1 hop, 98 at 2, 918 at 3, 7,995 at 4, 62,064 at 5, 359,596 at 6. Panel (b), p50 latency in milliseconds on a log scale by hops for four methods. Neo4j: 0.21, 0.24, 0.52, 4.2, 29 and 260. PostgreSQL recursive CTE: 0.06, 0.11, 0.53, 5.4, 45 and 408. PostgreSQL PL/pgSQL BFS: 1.6, 2.0, 3.7, 15.8, 110 and 910. Numpy arrays in the application: 0.26, 0.28, 0.37, 1.5, 7.5 and 67.](diagrams/03-graph-fig2.svg)
 
 **Figure 2** — k-hop reach from 20 random users: (a) how many distinct users the answer contains; (b) p50 latency of
 each method (`reach-bench.csv`). All methods returned identical counts.
@@ -305,9 +310,9 @@ each method (`reach-bench.csv`). All methods returned identical counts.
 
 | Hops | Users reached | Neo4j p50 · db hits | PostgreSQL CTE p50 · rows produced · buffers | PL/pgSQL BFS p50 | CSR p50 |
 |---|---|---|---|---|---|
-| 3 | 918 | 0.91 ms · 1,574 | 0.55 ms · 812 · 283 | 3.9 ms | 0.37 ms |
-| 5 | 62,064 | 30 ms · 134,986 | 46 ms · 57,131 · 23,256 | 116 ms | 7.2 ms |
-| 6 | 359,596 | 245 ms | 380 ms | 819 ms | 60 ms |
+| 3 | 918 | 0.52 ms · 1,574 | 0.53 ms · 812 · 283 | 3.7 ms | 0.37 ms |
+| 5 | 62,064 | 29 ms · 134,986 | 45 ms · 57,131 · 23,256 | 110 ms | 7.5 ms |
+| 6 | 359,596 | 260 ms | 408 ms | 910 ms | 67 ms |
 
 Reading Figure 2 and Table 3:
 
@@ -315,10 +320,11 @@ Reading Figure 2 and Table 3:
   multiplied the users reached by 6 to 10, and the time by about the same. Six hops from an ordinary user touched more
   than a third of the whole graph. "Friends of friends of friends of …" stops being a lookup and becomes a scan of the
   graph somewhere around four hops on a network shaped like this one.
-- **Neo4j's advantage appears only where the work is large, and it is about 1.5×.** At one to three hops PostgreSQL's
-  recursive CTE was faster, because a Neo4j call carries a fixed cost: an empty `RETURN 1` took 0.34 ms against 0.041
-  ms for PostgreSQL's `SELECT 1` (`reach-out.txt`). At five and six hops, where hundreds of thousands of edges are
-  followed, index-free adjacency paid off: 30 against 46 ms, 245 against 380 ms. That is the measured size of the
+- **Neo4j's advantage appears only where the work is large, and it is about 1.5×.** At one and two hops PostgreSQL's
+  recursive CTE was faster and at three they tied, because a Neo4j call carries a fixed cost: an empty `RETURN 1` took
+  0.20 ms against 0.037 ms for PostgreSQL's `SELECT 1` (`reach-out.txt`; where it comes from is §11). At five and six
+  hops, where hundreds of thousands of edges are followed, index-free adjacency paid off: 29 against 45 ms, 260
+  against 408 ms. That is the measured size of the
   "pointer instead of join" claim on a graph whose indexes fit in memory.
 - **Both stores used the same algorithm, BFS.** Neo4j's plan was `VarLengthExpand(Pruning,BFS,All)`: because the query
   asked only for distinct end nodes, the planner switched from enumerating paths to a breadth-first search that skips
@@ -453,7 +459,7 @@ was bounded. Real graph questions often go the other way, and then a few nodes d
 |---|---|---|---|---|
 | **Co-followers**, start follows only accounts with at most 1,000 followers | 20 | 187 users | 0.82 ms | 0.21 ms |
 | **Co-followers**, start follows the top account (151,514 followers) | 20 | 160,164 users | 52 ms · 213,178 db hits | 18 ms |
-| Reach in 3 hops **along** follows (§3, for comparison) | 20 | 918 users | 0.91 ms | 0.55 ms |
+| Reach in 3 hops **along** follows (§3, for comparison) | 20 | 918 users | 0.52 ms | 0.53 ms |
 | Reach in 3 hops **ignoring direction** | 1 | 320,106 users; 558,811 trails | 272 ms (one run, distinct) | 135 ms (one run, all walks) |
 
 What it shows:
@@ -575,7 +581,7 @@ Your default, as in §1 and §2, is PostgreSQL. The useful question is which sha
 
 | The workload | Use | Why (evidence) |
 |---|---|---|
-| Relationships queried 1–2 hops deep: followers, friends, "orders of this customer" | **edge table** in PostgreSQL with both indexes | a join; PostgreSQL was faster at 1–3 hops (Figure 2) |
+| Relationships queried 1–2 hops deep: followers, friends, "orders of this customer" | **edge table** in PostgreSQL with both indexes | a join; PostgreSQL was faster at 1–2 hops (Figure 2) |
 | Trees and hierarchies: categories, org charts, comment threads, bill of materials | **edge table + recursive CTE**, or `ltree` / a closure table if reads dominate | depth is small and there are no cycles; the CTE's weaknesses (§3) do not apply |
 | Deep or unbounded traversal and shortest paths, served to many users | **graph database** (Neo4j, Amazon Neptune, Memgraph) | bidirectional BFS in the engine: 1.5 ms against 9.8 ms hand-written (Table 4); pruning BFS without planner traps (§3) |
 | Pattern matching across many relationship types: fraud rings, network and access-permission analysis, supply chains | **graph database** | the query is a picture of the pattern; the SQL is a long chain of self-joins |
@@ -596,7 +602,7 @@ Your default, as in §1 and §2, is PostgreSQL. The useful question is which sha
 
 1. **Everything else in the same database**: users, orders and permissions in the same transactions, joins and
    constraints as the edges.
-2. **Fast scans over properties** (Table 6) and a lower fixed cost per query (0.041 against 0.34 ms).
+2. **Fast scans over properties** (Table 6) and a lower fixed cost per query (0.037 against 0.20 ms, §11).
 3. **One system** to back up, secure and operate. Neo4j Community Edition (GPL v3) is a single server; clustering and
    online backup are in the commercial Enterprise Edition or the managed Aura service.
 
@@ -663,7 +669,7 @@ time.
    go, and why does a traversal never read the `follows` table itself?
 2. Explain "index-free adjacency" in one sentence, and give the cost of one hop in each store in terms of $d$ and $m$.
    Why was the measured difference a factor of 1.2 to 1.6 and not more?
-3. At $k$ = 1 to 3, PostgreSQL's recursive CTE was faster than Neo4j. Give the reason, with the number that shows it.
+3. At $k$ = 1 and 2, PostgreSQL's recursive CTE was faster than Neo4j. Give the reason, with the number that shows it.
 4. At five hops the reach was 62,064 users; at six, 359,596. Using Figure 2, estimate what seven hops would return and
    what it would cost in Neo4j. What does that imply for a feature that shows "people within 7 hops"?
 5. A colleague writes the k-hop reach as a recursive CTE with `UNION ALL` and gets the right answer by wrapping it in
@@ -694,8 +700,8 @@ time.
    $O(d)$ in Neo4j and $O(\log m + d)$ in PostgreSQL. The $\log m$ part is 3 to 4 B-tree pages whose upper levels are
    always cached, and the $d$ neighbours are read sequentially in both systems, so the difference is a constant
    factor: about 1.5× at five and six hops (§2, §3).
-3. **Fixed cost per call.** An empty query took 0.34 ms in Neo4j and 0.041 ms in PostgreSQL. At one to three hops the
-   traversal itself costs less than that difference, so PostgreSQL's 0.08–0.55 ms beat Neo4j's 0.40–0.91 ms (§3,
+3. **Fixed cost per call.** An empty query took 0.20 ms in Neo4j and 0.037 ms in PostgreSQL. At one and two hops the
+   traversal itself costs less than that difference, so PostgreSQL's 0.06–0.11 ms beat Neo4j's 0.21–0.24 ms (§3,
    Figure 2).
 4. **About 900,000 users, most of the graph, and over a second.** Each hop multiplied the answer by about 6 at the
    fifth and sixth hops and the time by about 8; the answer is capped at 1,000,000 users, and PostgreSQL's BFS reached
@@ -719,7 +725,7 @@ time.
 9. **Because a popular account's followers are all co-followers.** Following only small accounts gave 187 co-followers
    in 0.2–0.8 ms; following the top account gave 160,164 in 18–52 ms. Exclude or sample accounts above a follower
    threshold, cap the fan-out per account, or precompute the candidates offline (§5, Table 5).
-10. **Ask what Neo4j gives a two-hop question.** Two hops is one join, and PostgreSQL was faster at 1–3 hops
+10. **Ask what Neo4j gives a two-hop question.** Two hops is one join, and PostgreSQL was faster at 1–2 hops
     (Figure 2); permissions also need to be in the same transactions as the users and projects they protect. Propose
     tables in the existing PostgreSQL with both indexes on the membership tables, and a recursive CTE if teams nest
     (§7, Table 7).
@@ -780,6 +786,128 @@ When you are done: `docker rm -f graph-neo4j graph-pg && docker volume rm graph-
 
 ---
 
+## 11. Applied — captured from our session Q&A
+
+*(The session, 2026-12-01. One question: what is the fixed cost per call in Neo4j, and is it only Neo4j, or are all
+graph databases like this? The chat answer explained the idea and guessed at the causes and at other products. Before
+it went in here, every part of it was measured (`fixed_cost_bench.py`, `fixed-cost-out.txt`, `fixed-cost-strace.txt`
+in `diagrams/03-graph-data/`). Three chat claims changed: the cost is 0.20 ms, not 0.34 ms, once the server has warmed
+up; the Python driver, not the server, is most of it; and Memgraph, FalkorDB and Apache AGE are now measured rather
+than guessed. Amazon Neptune, a managed service, was not measured.)*
+
+### 11a. What the fixed cost is
+
+The **fixed cost per call** is what a query costs when it does no work: the client library builds the request, the
+protocol carries it, the server parses it, opens and closes a transaction and sends a reply. `RETURN 1` in Cypher and
+`SELECT 1` in SQL measure exactly that. Every real query pays it before any traversal starts, so the time of a query is
+roughly
+
+$$T_{\text{query}} \approx c_{0} + T_{\text{work}}$$
+
+where $c_{0}$ is the fixed cost and $T_{\text{work}}$ is what the engine spends on the data. When $T_{\text{work}}$ is
+small, $c_{0}$ decides which system is faster. That is the one-and-two-hop end of Figure 2: one hop reads about ten
+neighbours, which takes PostgreSQL a few hundredths of a millisecond, less than the difference between the two
+systems' $c_{0}$.
+
+Table 8 measures one client making one call at a time, with every server warm. Client CPU is the Python process's CPU
+time per call, an average, so compare it with the mean column.
+
+**Table 8** — an empty query (`fixed-cost-out.txt`, `fixed-cost-strace.txt`).
+
+| Server | Client and call | p50 | mean | client CPU | messages sent · socket reads per call |
+|---|---|---|---|---|---|
+| Neo4j 2026.10.2 | neo4j Python driver 6.4.1, `session.run`, auto-commit | 0.215 ms | 0.239 ms | 0.164 ms | 1 · 9 |
+| Neo4j | the same, many `tx.run` inside one open transaction | 0.172 ms | 0.189 ms | 0.134 ms | 1 · 7 |
+| Neo4j | the same, `driver.execute_query` (a managed transaction per call) | 0.346 ms | 0.377 ms | 0.271 ms | 2 · 14 |
+| Neo4j | `session.run` with the driver's Rust codec (`neo4j-rust-ext`) | 0.179 ms | 0.196 ms | 0.123 ms | — |
+| Memgraph 3.7.1 | the same Python driver, `session.run` | 0.152 ms | 0.161 ms | 0.133 ms | 1 · 9 |
+| FalkorDB 6.2.1 | redis-py 8.2, `GRAPH.QUERY social "RETURN 1"` | 0.075 ms | 0.080 ms | 0.036 ms | 1 · 2 |
+| FalkorDB | redis-py, `PING` (no query at all) | 0.042 ms | 0.043 ms | 0.023 ms | — |
+| Apache AGE 1.6.0 on PostgreSQL 17.7 | psycopg 3.3.9, `RETURN 1` inside AGE's `cypher()` function | 0.042 ms | 0.042 ms | 0.018 ms | 1 · 1 |
+| PostgreSQL 18.6 | psycopg 3.3.9, `SELECT 1` | 0.044 ms | 0.046 ms | 0.022 ms | 1 · 1 |
+| none: arrays in the process | numpy, one node's neighbour slice | 0.0003 ms | | 0.0003 ms | 0 |
+
+### 11b. Where Neo4j's 0.2 ms goes
+
+**Most of it is the Python driver.** Of the 0.24 ms mean, 0.16 ms is CPU time in the Python process, and only about
+0.08 ms is waiting for the network and the server. Four comparisons in Table 8 separate the parts:
+
+- **Same driver, different server.** Memgraph, reached through the identical driver and protocol, costs 0.16 ms mean,
+  of which 0.13 ms is client CPU, so it waits only about 0.03 ms. Neo4j's server side costs roughly 0.05 ms more than
+  Memgraph's: a Java server compared with a C++ one, and a different transaction path.
+- **Same server, faster client code.** The driver's optional Rust extension (`pip install neo4j-rust-ext`) replaces the
+  Python encoder and decoder of PackStream, the Bolt protocol's binary format. It cut client CPU from 0.164 to 0.123 ms
+  and the p50 by 17%. Nothing on the server changed.
+- **Same server, less transaction work.** Many statements inside one open transaction cost 0.172 ms instead of 0.215:
+  an auto-commit call opens and commits a transaction every time, which costs about 0.04 ms.
+- **Same server, more round trips.** `driver.execute_query` sends two messages per call, one with BEGIN, RUN and PULL
+  and one with COMMIT, so it waits for the network twice. It also manages retries. It cost 0.35 ms.
+
+**The C client does the same job in a tenth of the CPU.** psycopg calls libpq, PostgreSQL's client library in C: one
+`sendto` and one `recvfrom` per query, and 0.022 ms of CPU. The Neo4j driver makes one `sendto` but **nine**
+`recvfrom` calls, because it reads each Bolt message's chunk header and body separately, and **seven** `poll` calls.
+The polls have a specific cause: Neo4j's handshake reply carries a hint, `connection.recv_timeout_seconds: 120`; the
+driver then sets a timeout on the socket, and Python waits in `poll()` before every read on a socket with a timeout.
+Memgraph sends no such hint, and the same driver made one `poll` per call against it.
+
+None of this is a flaw in Neo4j's storage or query engine. It is the price of a pure-Python client and a chatty read
+loop, and from Java or Go the client share would be smaller; that was not measured here.
+
+### 11c. Is it only Neo4j?
+
+**No. Every database you reach over a socket has a fixed cost, PostgreSQL included.** Being a graph database does not
+set its size. Three things do:
+
+1. **The client library.** The two Bolt databases, Neo4j and Memgraph, cost 0.15 to 0.22 ms from Python. The graph
+   databases reached through compiled clients cost about the same as PostgreSQL: Apache AGE runs Cypher inside
+   PostgreSQL and is reached through libpq, 0.042 ms; FalkorDB is a module inside a Redis-compatible server, 0.075 ms,
+   of which 0.042 ms is the protocol floor that a `PING` pays and about 0.03 ms is its graph engine.
+2. **Round trips per call.** Each extra message exchange adds one network round trip: `execute_query`'s second message
+   cost about 0.13 ms here. On one laptop a round trip through Docker is a few hundredths of a millisecond. A managed
+   service such as Amazon Neptune is reached over a real network, where every round trip costs the network's
+   round-trip time. Ch3 §4 measures what that time does to databases spread over several machines.
+3. **Per-query work on the server**: parsing or a plan-cache lookup, opening and committing a transaction. This was
+   the smallest of the three here, about 0.03 to 0.08 ms.
+
+The only way to have no fixed cost is to have no call: a graph held as arrays inside the application answers "who
+does this user follow?" in 0.3 µs. That is part of why the arrays won Figure 2 at four hops and more.
+
+### 11d. The first measurement was taken on a cold server
+
+The first version of this section measured the fixed cost straight after connecting to a freshly started Neo4j, and
+warmed each k-hop method with only 20 calls. Neo4j runs on the JVM, which interprets code at first and compiles the
+frequently used paths to machine code after many calls, so the early calls were slow. Re-running with 3,000 warm-up
+calls and two seconds of warm-up per method changed the shallow numbers and not the deep ones.
+
+The first run's raw output is in the git history of `reach-out.txt`.
+
+**Table 9** — the first run (2026-11-20) against the warm re-run (2026-12-01), p50.
+
+| | Empty call | 1 hop | 2 hops | 3 hops | 6 hops |
+|---|---|---|---|---|---|
+| Neo4j, first run | 0.34 ms | 0.40 ms | 0.55 ms | 0.91 ms | 245 ms |
+| Neo4j, warm | 0.20 ms | 0.21 ms | 0.24 ms | 0.52 ms | 260 ms |
+| PostgreSQL CTE, first run | 0.041 ms | 0.08 ms | 0.13 ms | 0.55 ms | 380 ms |
+| PostgreSQL CTE, warm | 0.037 ms | 0.06 ms | 0.11 ms | 0.53 ms | 408 ms |
+
+The conclusion of §3 survives with one change: PostgreSQL is faster at one and two hops, the two tie at three, and
+Neo4j is about 1.5× faster at five and six. The work counters (db hits, rows, buffers) were identical in both runs.
+
+### 11e. What it changes in practice
+
+- **Fixed cost times the number of calls.** A page that loads 50 friends' profiles with one Neo4j call each pays
+  $50 \times 0.2 = 10$ ms before any work, and the same loop against PostgreSQL pays 2 ms. Send the 50 ids in one
+  query (`UNWIND $ids AS id MATCH …` in Cypher, `WHERE id = ANY(%s)` in SQL) and you pay $c_{0}$ once. This is the N+1
+  pattern from Ch1 §3, and its cost is set by $c_{0}$.
+- **From Python, three cheap settings.** Install `neo4j-rust-ext`; reuse one session; group statements that belong
+  together in one explicit transaction. Use `execute_query` where its retries are worth an extra round trip.
+- **Compare systems at your own query sizes.** A benchmark of one-hop lookups mostly measures $c_{0}$, and a benchmark
+  of six-hop reach mostly measures the engine. Figure 2 crosses over at three hops.
+- **Warm up before you measure anything that runs on a JIT (just-in-time) compiler**: the JVM (Neo4j, Cassandra,
+  Elasticsearch), .NET, PyPy, V8. Measure after thousands of calls, and report when you started counting.
+
+---
+
 ## Key terms (English · 大陆 简体 · 台灣 繁體)
 
 | English | 大陆 (简体) | 台灣 (繁體) | Note |
@@ -801,6 +929,9 @@ When you are done: `docker rm -f graph-neo4j graph-pg && docker volume rm graph-
 | Degree (of a node) | 度 | 度 / 分支度 | |
 | Knowledge graph | 知识图谱 | 知識圖譜 | |
 | Cardinality estimate | 基数估计 | 基數估計 | |
+| Fixed cost per call (per-call overhead) | 单次调用固定开销 | 單次呼叫固定開銷 | ⚠ 调用 ↔ **呼叫** |
+| Warm-up (of a JIT-compiled server) | 预热 | 暖機 / 預熱 | ⚠ |
+| Round trip | 往返 | 往返 | |
 
 ---
 

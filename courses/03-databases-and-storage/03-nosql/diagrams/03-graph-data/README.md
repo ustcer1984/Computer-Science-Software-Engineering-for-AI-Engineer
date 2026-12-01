@@ -2,16 +2,21 @@
 
 Neo4j 2026.10.2 Community (`neo4j:community`, page cache 1 GB, heap 1 GB, store format `record-aligned-1.1`, no
 authentication) and PostgreSQL 18.6 (`postgres:18`, `shared_buffers=1GB`, `max_wal_size=8GB`) in Docker on one laptop
-(22 cores), 2026-11-20. Python clients: neo4j 6.4.1, psycopg 3.3.9, numpy, matplotlib 3.11.2. Both servers had a 1 GB
+(22 cores), 2026-11-20; `reach_bench.py` re-run warm on 2026-12-01. Python clients: neo4j 6.4.1, psycopg 3.3.9, numpy, matplotlib 3.11.2. Both servers had a 1 GB
 cache. The Neo4j store (514 MB) fits its page cache; PostgreSQL's 1,085 MiB slightly exceeds shared buffers but stayed
 in the operating system's file cache, so all timings are warm.
 
 **How to read the timings.** Laptop timings are noisy; latencies are p50s over many calls, and the section relies on
 work counters (db hits, buffers, rows) and the shape of the curves more than on single milliseconds.
 
-- **The fixed cost per call differs.** An empty query from Python took 0.34 ms in Neo4j (`RETURN 1` in a reused
-  session, auto-commit) and 0.041 ms in PostgreSQL (`SELECT 1`) (`reach-out.txt`). The driver's `execute_query` helper
-  costs more (about 0.6 ms) because it runs a managed transaction per call; the benchmarks use a session.
+- **The fixed cost per call differs.** An empty query from Python took 0.20 ms in Neo4j (`RETURN 1` in a reused
+  session, auto-commit) and 0.037 ms in PostgreSQL (`SELECT 1`) (`reach-out.txt`). The driver's `execute_query` helper
+  costs more (about 0.35 ms) because it runs a managed transaction per call, two round trips; the benchmarks use a
+  session. Where the 0.2 ms goes, and what Memgraph, FalkorDB and Apache AGE cost: `fixed_cost_bench.py` (§11).
+- **Warm-up matters for Neo4j.** The first run (2026-11-20) measured the fixed cost straight after connecting to a
+  freshly started server and warmed each method with only 20 calls: 0.34 ms empty call, 0.40–0.91 ms at 1–3 hops. The
+  JVM (Java virtual machine) had not finished compiling its hot code. `reach_bench.py` now warms for 3,000 calls and
+  2 s per method; the numbers in the section are from that run (2026-12-01). Work counters were identical.
 - **PostgreSQL scans in parallel; a Cypher query runs on one thread.** This matters for the whole-graph questions
   (`shape-out.txt` part C), not for traversals.
 
@@ -44,5 +49,11 @@ Files:
 - `shape_bench.py`, `shape-out.txt` — §5 Table 5 and §6 Table 6: co-followers for users who follow only small accounts
   against users who follow the most-followed account; reach ignoring direction (single runs, so the Neo4j times there
   include query compilation); three whole-graph questions.
+
+- `fixed_cost_bench.py`, `fixed-cost-out.txt`, `fixed-cost-strace.txt` — §11 Tables 8 and 9 (added 2026-12-01, from
+  the session's question "what is the fixed cost per call, and is it only Neo4j?"): an empty query against Neo4j,
+  Memgraph 3.7.1 (same Bolt driver), PostgreSQL 18, Apache AGE 1.6.0 (Cypher inside PostgreSQL 17) and FalkorDB 6.2.1
+  (Redis protocol), with three Bolt call styles, client CPU per call, the driver's optional Rust codec
+  (`neo4j-rust-ext`), and socket system calls per call counted with `strace -c`. Also re-times 1–3 hops warm.
 
 Figure 2 is drawn from `reach-bench.csv` by `../03-graph-figures.py`.

@@ -9,6 +9,8 @@
 
 ---
 
+v76 (2026-12-01 — **course: M03 Ch3 §3 (graph databases: Neo4j and PostgreSQL recursive queries) FINALIZED** (prepared 2026-11-20). One question: *'What is the fixed cost per call in Neo4j? Is it only for Neo4j or are all graph databases like this?'* — the GENERALISATION reflex: he takes a measured number from the body and asks whether it belongs to the product or to the category. **§11 Applied** answers by measurement, not from the chat: warm Neo4j 0.20 ms from Python, about two-thirds of it client CPU in the pure-Python driver; Memgraph (same driver) 0.15 ms, FalkorDB 0.075 ms, Apache AGE 0.042 ms = PostgreSQL 0.044 ms (Table 8). **Measuring the answer exposed a defect in the prepared body:** the 0.34 ms had been taken on a cold JVM; reach_bench was re-run warm and the body numbers and Figure 2 corrected (Table 9 shows both runs). Lesson for authors: when the body quotes a cost, say which layer it belongs to (client, protocol, server) and whether it generalises; warm up any JIT-based server before measuring.)
+
 v75 (2026-11-28 — **hobby econ E08 §2 (common size, trends, and reading a whole annual report) FINALIZED** (prepared 2026-11-14). **A quiet read: no questions.** Per the resolved v63 rule, that means understood and agreed — body unchanged, no Applied section. Next: E08 §3 valuation basics (closes Module E08).)
 
 v74 (2026-11-20 — **course: M03 Ch3 §2 (document stores: MongoDB and PostgreSQL JSONB) FINALIZED** (prepared 2026-11-19). **A quiet read: no questions.** Per the resolved v63 rule, that means understood and agreed — body unchanged, no Applied section. Next: M03 Ch3 §3 graph databases.)

@@ -1,0 +1,12 @@
+Socket system calls per call, client side: strace -f -c over N = 2,000 and N = 12,000 calls of one method;
+the difference divided by 10,000, so connection setup cancels out. sendto = messages written to the socket,
+recvfrom = reads, poll = times the client waited for the socket to become readable.
+
+neo4j_autocommit       sendto  1.0  recvfrom  9.0  poll  7.0
+neo4j_in_tx            sendto  1.0  recvfrom  7.0  poll  7.0
+neo4j_execute_query    sendto  2.0  recvfrom 14.0  poll 12.0
+memgraph_autocommit    sendto  1.0  recvfrom  9.0  poll  1.0
+memgraph_in_tx         sendto  1.0  recvfrom  7.0  poll  1.0
+pg18_select            sendto  1.0  recvfrom  1.0  poll  1.0
+age_cypher             sendto  1.0  recvfrom  1.0  poll  1.0
+falkor_query           sendto  1.0  recvfrom  2.0  poll  2.0
