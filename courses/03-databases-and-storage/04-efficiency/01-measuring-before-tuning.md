@@ -487,7 +487,7 @@ Each statistic describes a different thing:
 
 **`pg_stat_statements` cannot show this.** It reported the summary query as mean 0.22 ms, standard deviation 1.45 ms,
 maximum 20 ms. A standard deviation six times the mean is a hint that the distribution is not one peak, but it cannot
-tell you that 98% of calls are under 0.3 ms and 2% are near 10 ms, or which parameter values are the slow ones.
+tell you that 98% of calls are under 0.4 ms and 2% are near 10 ms, or which parameter values are the slow ones.
 For that you need a histogram from the client or a tracing system, or `auto_explain` to log the slow executions with
 their parameters (§5).
 
