@@ -1,0 +1,167 @@
+--- summary, cold ---
+Aggregate  (cost=18604.60..18604.61 rows=1 width=40) (actual time=42.736..42.737 rows=1.00 loops=1)
+  Buffers: shared hit=3 read=7391
+  I/O Timings: shared read=29.864
+  ->  Bitmap Heap Scan on orders  (cost=461.36..18505.94 rows=19733 width=6) (actual time=4.510..41.093 rows=20000.00 loops=1)
+        Recheck Cond: (user_id = 3)
+        Heap Blocks: exact=7312
+        Buffers: shared hit=3 read=7391
+        I/O Timings: shared read=29.864
+        ->  Bitmap Index Scan on orders_user_created  (cost=0.00..456.42 rows=19733 width=0) (actual time=2.898..2.898 rows=20000.00 loops=1)
+              Index Cond: (user_id = 3)
+              Index Searches: 1
+              Buffers: shared hit=3 read=79
+              I/O Timings: shared read=1.132
+Planning:
+  Buffers: shared hit=69 read=28
+  I/O Timings: shared read=2.148
+Planning Time: 5.108 ms
+Execution Time: 42.951 ms
+
+--- scan, cold ---
+Aggregate  (cost=78516.15..78516.16 rows=1 width=8) (actual time=238.347..238.348 rows=1.00 loops=1)
+  Buffers: shared read=41148
+  I/O Timings: shared read=53.283
+  ->  Seq Scan on order_items  (cost=0.00..71042.52 rows=2989452 width=4) (actual time=64.363..137.185 rows=2998600.00 loops=1)
+        Buffers: shared read=41148
+        I/O Timings: shared read=53.283
+Planning:
+  Buffers: shared hit=54 read=15
+  I/O Timings: shared read=1.904
+Planning Time: 3.270 ms
+Execution Time: 239.652 ms
+
+--- summary, os-warm ---
+Aggregate  (cost=18604.60..18604.61 rows=1 width=40) (actual time=15.608..15.610 rows=1.00 loops=1)
+  Buffers: shared hit=3 read=7391
+  I/O Timings: shared read=2.520
+  ->  Bitmap Heap Scan on orders  (cost=461.36..18505.94 rows=19733 width=6) (actual time=2.147..13.481 rows=20000.00 loops=1)
+        Recheck Cond: (user_id = 3)
+        Heap Blocks: exact=7312
+        Buffers: shared hit=3 read=7391
+        I/O Timings: shared read=2.520
+        ->  Bitmap Index Scan on orders_user_created  (cost=0.00..456.42 rows=19733 width=0) (actual time=1.482..1.482 rows=20000.00 loops=1)
+              Index Cond: (user_id = 3)
+              Index Searches: 1
+              Buffers: shared hit=3 read=79
+              I/O Timings: shared read=0.272
+Planning:
+  Buffers: shared hit=69 read=28
+  I/O Timings: shared read=0.147
+Planning Time: 0.384 ms
+Execution Time: 15.713 ms
+
+--- scan, os-warm ---
+Aggregate  (cost=78516.15..78516.16 rows=1 width=8) (actual time=178.993..178.994 rows=1.00 loops=1)
+  Buffers: shared read=41148
+  I/O Timings: shared read=11.323
+  ->  Seq Scan on order_items  (cost=0.00..71042.52 rows=2989452 width=4) (actual time=17.147..84.051 rows=2998600.00 loops=1)
+        Buffers: shared read=41148
+        I/O Timings: shared read=11.323
+Planning:
+  Buffers: shared hit=54 read=15
+  I/O Timings: shared read=0.094
+Planning Time: 0.237 ms
+Execution Time: 179.062 ms
+
+--- summary, warm ---
+Aggregate  (cost=18604.60..18604.61 rows=1 width=40) (actual time=8.578..8.579 rows=1.00 loops=1)
+  Buffers: shared hit=7394
+  ->  Bitmap Heap Scan on orders  (cost=461.36..18505.94 rows=19733 width=6) (actual time=1.980..7.403 rows=20000.00 loops=1)
+        Recheck Cond: (user_id = 3)
+        Heap Blocks: exact=7312
+        Buffers: shared hit=7394
+        ->  Bitmap Index Scan on orders_user_created  (cost=0.00..456.42 rows=19733 width=0) (actual time=1.358..1.358 rows=20000.00 loops=1)
+              Index Cond: (user_id = 3)
+              Index Searches: 1
+              Buffers: shared hit=82
+Planning:
+  Buffers: shared hit=97
+Planning Time: 0.208 ms
+Execution Time: 8.656 ms
+
+--- scan, warm ---
+Aggregate  (cost=78516.15..78516.16 rows=1 width=8) (actual time=179.861..179.862 rows=1.00 loops=1)
+  Buffers: shared hit=3456 read=37692
+  I/O Timings: shared read=6.362
+  ->  Seq Scan on order_items  (cost=0.00..71042.52 rows=2989452 width=4) (actual time=14.749..82.050 rows=2998600.00 loops=1)
+        Buffers: shared hit=3456 read=37692
+        I/O Timings: shared read=6.362
+Planning:
+  Buffers: shared hit=74
+Planning Time: 0.253 ms
+Execution Time: 179.943 ms
+
+--- observer effect: scan 3M rows, sum ---
+Aggregate  (cost=78516.15..78516.16 rows=1 width=8) (actual time=182.189..182.191 rows=1.00 loops=1)
+  Buffers: shared hit=10080 read=31068
+  I/O Timings: shared read=7.701
+  ->  Seq Scan on order_items  (cost=0.00..71042.52 rows=2989452 width=4) (actual time=12.859..80.956 rows=2998600.00 loops=1)
+        Buffers: shared hit=10080 read=31068
+        I/O Timings: shared read=7.701
+Planning Time: 0.039 ms
+Execution Time: 182.218 ms
+
+--- observer effect: hash join, 200k orders ---
+Aggregate  (cost=101442.66..101442.67 rows=1 width=8) (actual time=242.027..242.029 rows=1.00 loops=1)
+  Buffers: shared hit=17800 read=24444, temp read=2048 written=2048
+  I/O Timings: shared read=7.290, temp read=2.221 write=4.475
+  ->  Hash Join  (cost=11227.28..100941.57 rows=200436 width=0) (actual time=43.653..237.275 rows=200000.00 loops=1)
+        Hash Cond: (i.order_id = o.order_id)
+        Buffers: shared hit=17800 read=24444, temp read=2048 written=2048
+        I/O Timings: shared read=7.290, temp read=2.221 write=4.475
+        ->  Seq Scan on order_items i  (cost=0.00..78516.15 rows=997381 width=8) (actual time=16.001..104.291 rows=1000000.00 loops=1)
+              Filter: (line_no = 1)
+              Rows Removed by Filter: 1998600
+              Buffers: shared hit=16704 read=24444
+              I/O Timings: shared read=7.290
+        ->  Hash  (cost=7929.26..7929.26 rows=200962 width=8) (actual time=26.972..26.973 rows=200000.00 loops=1)
+              Buckets: 262144  Batches: 2  Memory Usage: 5966kB
+              Buffers: shared hit=1096, temp written=340
+              I/O Timings: temp write=0.761
+              ->  Index Only Scan using orders_pkey on orders o  (cost=0.42..7929.26 rows=200962 width=8) (actual time=0.019..10.066 rows=200000.00 loops=1)
+                    Index Cond: (order_id <= 200000)
+                    Heap Fetches: 0
+                    Index Searches: 1
+                    Buffers: shared hit=1096
+Planning:
+  Buffers: shared hit=16
+Planning Time: 0.140 ms
+JIT:
+  Functions: 12
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.263 ms (Deform 0.059 ms), Inlining 0.000 ms, Optimization 0.228 ms, Emission 2.266 ms, Total 2.756 ms
+Execution Time: 242.694 ms
+
+--- observer effect: sort 1M rows ---
+Aggregate  (cost=216813.84..216813.85 rows=1 width=8) (actual time=414.253..414.255 rows=1.00 loops=1)
+  Buffers: shared hit=16955, temp read=2080 written=2092
+  I/O Timings: temp read=2.693 write=5.093
+  ->  Sort  (cost=201813.84..204313.84 rows=1000000 width=62) (actual time=248.817..390.617 rows=1000000.00 loops=1)
+        Sort Key: orders.total
+        Sort Method: external merge  Disk: 16640kB
+        Buffers: shared hit=16955, temp read=2080 written=2092
+        I/O Timings: temp read=2.693 write=5.093
+        ->  Seq Scan on orders  (cost=0.00..26955.00 rows=1000000 width=62) (actual time=3.392..45.240 rows=1000000.00 loops=1)
+              Buffers: shared hit=16955
+Planning Time: 0.061 ms
+JIT:
+  Functions: 4
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.156 ms (Deform 0.046 ms), Inlining 0.000 ms, Optimization 0.121 ms, Emission 1.469 ms, Total 1.746 ms
+Execution Time: 416.236 ms
+
+--- pg_test_timing (inside the container) ---
+Testing timing overhead for 3 seconds.
+Per loop time including overhead: 13.03 ns
+Histogram of timing durations:
+  < us   % of total      count
+     1     98.69799  227205167
+     2      1.30169    2996512
+     4      0.00026        594
+     8      0.00004         99
+    16      0.00001         26
+    32      0.00000          8
+    64      0.00000          5
+   128      0.00000          5
+   256      0.00000          4

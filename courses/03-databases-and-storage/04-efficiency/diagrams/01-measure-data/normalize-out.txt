@@ -1,0 +1,29 @@
+== literals: 1 entry
+   calls=3   SELECT name FROM users WHERE user_id = $1
+
+== whitespace, case, comments: 1 entry
+   calls=3   SELECT name FROM users WHERE user_id = $1
+
+== in-lists: 1 entry
+   calls=3   SELECT name FROM users WHERE user_id IN ($1 /*, ... */)
+
+== any-array: 1 entry
+   calls=2   SELECT name FROM users WHERE user_id = ANY($1)
+
+== psycopg ints (int2, int4, int8): 3 entries
+   calls=1   SELECT count(*) FROM orders WHERE user_id = $1
+   calls=1   SELECT count(*) FROM orders WHERE user_id = $1
+   calls=1   SELECT count(*) FROM orders WHERE user_id = $1
+
+== psycopg ints, all sent as bigint with ::bigint in the SQL: 3 entries
+   calls=1   SELECT count(*) FROM orders WHERE user_id = $1::bigint
+   calls=1   SELECT count(*) FROM orders WHERE user_id = $1::bigint
+   calls=1   SELECT count(*) FROM orders WHERE user_id = $1::bigint
+
+== psycopg ints wrapped in Int8, so every one is sent as int8: 1 entry
+   calls=3   SELECT count(*) FROM orders WHERE user_id = $1
+
+== different column list (a different query, correctly): 2 entries
+   calls=1   SELECT name, email FROM users WHERE user_id = $1
+   calls=1   SELECT name FROM users WHERE user_id = $1
+

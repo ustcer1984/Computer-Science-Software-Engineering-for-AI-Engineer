@@ -1,0 +1,5 @@
+run,statement,lines_logged_over_100ms
+baseline,product sales by product_id,48
+baseline,report: revenue by category and month,3
+index,report: revenue by category and month,3
+index+batch,report: revenue by category and month,3

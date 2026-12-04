@@ -1,0 +1,30 @@
+[baseline] 100000 requests in 11.0 s, 1059 activity samples
+  server execution time, all statements: 46.3 s
+   ('product sales by product_id', 490, 32252.1, 65.8207, 25.7213, 38.9095, 173.31, 490, 20162520, 0, 69.7)
+   ('report: revenue by category and month', 3, 6260.9, 2086.971, 106.0267, 2006.0776, 2236.76, 1500, 174561, 0, 13.5)
+   ('summary: all orders of a user', 19439, 5010.2, 0.2577, 1.7319, 0.0056, 23.82, 19439, 2969160, 0, 10.8)
+   ('history: items of one order (N+1)', 179201, 1705.4, 0.0095, 0.0035, 0.0026, 0.17, 537202, 719441, 0, 3.7)
+   ('history: 10 latest orders', 29884, 611.2, 0.0205, 0.013, 0.0031, 1.84, 179201, 269483, 0, 1.3)
+   ('profile: user by id', 50184, 383.4, 0.0076, 0.0055, 0.0019, 1.04, 50184, 150552, 0, 0.8)
+  slow log: {'product sales by product_id': 48, 'report: revenue by category and month': 3}
+  waits: [('CPU (no wait event)', 4152), ('Client:ClientRead', 380), ('IPC:BgworkerShutdown', 281), ('IO:BuffileWrite', 17), ('IO:BuffileRead', 5), ('IO:DsmAllocate', 2)]
+[index] 100000 requests in 6.4 s, 616 activity samples
+  server execution time, all statements: 12.9 s
+   ('report: revenue by category and month', 3, 5754.1, 1918.0382, 194.5698, 1688.9645, 2164.6, 1500, 174561, 0, 44.5)
+   ('summary: all orders of a user', 19439, 4219.1, 0.217, 1.4544, 0.0047, 20.0, 19439, 2969160, 0, 32.7)
+   ('history: items of one order (N+1)', 179201, 1750.1, 0.0098, 0.0043, 0.0025, 0.1, 537202, 719441, 0, 13.5)
+   ('history: 10 latest orders', 29884, 547.2, 0.0183, 0.0072, 0.0026, 0.17, 179201, 269483, 0, 4.2)
+   ('profile: user by id', 50184, 361.1, 0.0072, 0.0029, 0.0021, 0.09, 50184, 150552, 0, 2.8)
+   ('product sales by product_id', 490, 265.4, 0.5417, 0.2303, 0.2683, 1.73, 490, 146987, 0, 2.1)
+  slow log: {'report: revenue by category and month': 3}
+  waits: [('CPU (no wait event)', 1399), ('Client:ClientRead', 236), ('IO:BuffileWrite', 13), ('IO:BuffileRead', 7)]
+[index+batch] 100000 requests in 4.6 s, 445 activity samples
+  server execution time, all statements: 11.9 s
+   ('report: revenue by category and month', 3, 5386.1, 1795.3661, 48.7408, 1727.6051, 1840.19, 1500, 174561, 0, 45.1)
+   ('summary: all orders of a user', 19439, 4191.2, 0.2156, 1.4523, 0.0052, 20.63, 19439, 2969160, 0, 35.1)
+   ('history: items, one batch', 29805, 1193.0, 0.04, 0.0194, 0.0046, 0.26, 537202, 719300, 0, 10.0)
+   ('history: 10 latest orders', 29884, 528.8, 0.0177, 0.0071, 0.0032, 0.15, 179201, 269483, 0, 4.4)
+   ('profile: user by id', 50184, 363.6, 0.0072, 0.0028, 0.002, 0.08, 50184, 150552, 0, 3.0)
+   ('product sales by product_id', 490, 256.2, 0.5228, 0.2231, 0.283, 1.86, 490, 146987, 0, 2.1)
+  slow log: {'report: revenue by category and month': 3}
+  waits: [('CPU (no wait event)', 1308), ('Client:ClientRead', 131), ('IO:BuffileWrite', 15), ('IO:BuffileRead', 3)]

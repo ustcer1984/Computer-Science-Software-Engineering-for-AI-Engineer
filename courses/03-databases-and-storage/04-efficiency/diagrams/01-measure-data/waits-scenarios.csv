@@ -1,0 +1,35 @@
+scenario,wait,samples,ticks,share_pct,statements_per_s
+hot row,Lock:transactionid,10736,969,69.7,643
+hot row,Lock:tuple,3396,969,22.1,643
+hot row,IO:WalSync,916,969,5.9,643
+hot row,LWLock:LockManager,188,969,1.2,643
+hot row,CPU (no wait event),128,969,0.8,643
+hot row,LWLock:BufferContent,17,969,0.1,643
+hot row,IO:WalWrite,7,969,0.0,643
+hot row,Client:ClientRead,4,969,0.0,643
+hot row,Timeout:SpinDelay,4,969,0.0,643
+"spread, commit",LWLock:WALWrite,11430,971,86.3,20730
+"spread, commit",IO:WalSync,948,971,7.2,20730
+"spread, commit",CPU (no wait event),638,971,4.8,20730
+"spread, commit",Client:ClientRead,194,971,1.5,20730
+"spread, commit",IO:WalWrite,20,971,0.2,20730
+"spread, commit",LWLock:WALInsert,9,971,0.1,20730
+"spread, commit",LWLock:XactSLRU,1,971,0.0,20730
+"spread, commit",IO:DataFileExtend,1,971,0.0,20730
+"spread, commit",LWLock:LockManager,1,971,0.0,20730
+"spread, commit",LWLock:XidGen,1,971,0.0,20730
+"spread, commit",Lock:transactionid,1,971,0.0,20730
+"spread, no wait",Client:ClientRead,1856,958,53.7,98523
+"spread, no wait",CPU (no wait event),1508,958,43.7,98523
+"spread, no wait",LWLock:XidGen,62,958,1.8,98523
+"spread, no wait",IPC:ProcarrayGroupUpdate,7,958,0.2,98523
+"spread, no wait",LWLock:XactSLRU,6,958,0.2,98523
+"spread, no wait",IO:SlruWrite,5,958,0.1,98523
+"spread, no wait",Timeout:SpinDelay,4,958,0.1,98523
+"spread, no wait",LWLock:WALInsert,2,958,0.1,98523
+"spread, no wait",IPC:XactGroupUpdate,1,958,0.0,98523
+"spread, no wait",LWLock:BufferContent,1,958,0.0,98523
+"spread, no wait",LWLock:LockManager,1,958,0.0,98523
+"spread, no wait",LWLock:ProcArray,1,958,0.0,98523
+reads,Client:ClientRead,1439,966,71.3,110872
+reads,CPU (no wait event),579,966,28.7,110872

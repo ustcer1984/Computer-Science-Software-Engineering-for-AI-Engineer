@@ -1,0 +1,26 @@
+8336 ordinary users with >= 10 orders
+RTT 0 ms: SELECT 1 median 0.076 ms
+  lazy      p50     3.70 ms   statements/request 11.0   items/request 30.0
+  selectin  p50     1.14 ms   statements/request 2.0   items/request 30.1
+  joined    p50     0.82 ms   statements/request 1.0   items/request 29.7
+  raw join  p50     0.44 ms   statements/request 1.0   items/request 29.5
+RTT 0.5 ms: SELECT 1 median 0.620 ms
+  lazy      p50    10.70 ms   statements/request 11.0   items/request 29.8
+  selectin  p50     2.70 ms   statements/request 2.0   items/request 29.9
+  joined    p50     1.88 ms   statements/request 1.0   items/request 30.0
+  raw join  p50     1.49 ms   statements/request 1.0   items/request 30.2
+RTT 1 ms: SELECT 1 median 1.158 ms
+  lazy      p50    17.34 ms   statements/request 11.0   items/request 29.6
+  selectin  p50     4.31 ms   statements/request 2.0   items/request 29.8
+  joined    p50     3.00 ms   statements/request 1.0   items/request 29.9
+  raw join  p50     2.74 ms   statements/request 1.0   items/request 29.7
+RTT 2 ms: SELECT 1 median 2.157 ms
+  lazy      p50    32.81 ms   statements/request 11.0   items/request 30.0
+  selectin  p50     7.50 ms   statements/request 2.0   items/request 30.4
+  joined    p50     5.17 ms   statements/request 1.0   items/request 30.0
+  raw join  p50     4.88 ms   statements/request 1.0   items/request 29.6
+RTT 5 ms: SELECT 1 median 5.397 ms
+  lazy      p50    76.41 ms   statements/request 11.0   items/request 29.7
+  selectin  p50    18.40 ms   statements/request 2.0   items/request 29.7
+  joined    p50    12.28 ms   statements/request 1.0   items/request 30.3
+  raw join  p50    11.34 ms   statements/request 1.0   items/request 29.9

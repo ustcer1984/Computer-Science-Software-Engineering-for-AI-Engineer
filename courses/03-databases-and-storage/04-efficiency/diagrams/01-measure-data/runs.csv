@@ -1,0 +1,4 @@
+run,wall_s,requests,server_exec_s
+baseline,11.0,100000,46.28
+index,6.4,100000,12.92
+index+batch,4.6,100000,11.94

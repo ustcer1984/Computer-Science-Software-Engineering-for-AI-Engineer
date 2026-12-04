@@ -1,0 +1,6 @@
+pg_stat_statements after 200 lazy-loading requests at RTT 0
+
+calls= 1917  total=   26.99 ms  mean= 0.0141 ms  rows=  5766  SELECT order_items.order_id, order_items.line_no, order_items.product_id, order_items.qty, order_items.price FROM order_items WHERE $1::INTEGER = orde
+calls=  132  total=    6.52 ms  mean= 0.0494 ms  rows=  1320  SELECT orders.order_id, orders.user_id, orders.status, orders.total, orders.created_at FROM orders WHERE orders.user_id = $1::INTEGER ORDER BY orders.
+calls=   93  total=    1.26 ms  mean= 0.0135 ms  rows=   273  SELECT order_items.order_id, order_items.line_no, order_items.product_id, order_items.qty, order_items.price FROM order_items WHERE $1::INTEGER = orde
+calls=   69  total=    3.47 ms  mean= 0.0503 ms  rows=   690  SELECT orders.order_id, orders.user_id, orders.status, orders.total, orders.created_at FROM orders WHERE orders.user_id = $1::INTEGER ORDER BY orders.

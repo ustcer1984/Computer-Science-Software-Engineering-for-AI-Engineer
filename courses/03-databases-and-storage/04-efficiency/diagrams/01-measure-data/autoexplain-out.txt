@@ -1,0 +1,31 @@
+202 executions of the summary query; auto_explain.log_min_duration = 5 ms
+
+2026-12-04 10:56:23.699 UTC [150] LOG:  duration: 13.769 ms  plan:
+	Query Text: SELECT count(*), coalesce(sum(total), 0) FROM orders WHERE user_id = $1
+	Query Parameters: $1 = '17'
+	Aggregate  (cost=18638.90..18638.91 rows=1 width=40) (actual rows=1.00 loops=1)
+	  Buffers: shared hit=7312 read=78
+	  I/O Timings: shared read=1.138
+	  ->  Bitmap Heap Scan on orders  (cost=468.46..18538.23 rows=20133 width=6) (actual rows=20000.00 loops=1)
+	        Recheck Cond: (user_id = '17'::bigint)
+	        Heap Blocks: exact=7311
+	        Buffers: shared hit=7312 read=78
+	        I/O Timings: shared read=1.138
+	        ->  Bitmap Index Scan on orders_user_created  (cost=0.00..463.42 rows=20133 width=0) (actual rows=20000.00 loops=1)
+	              Index Cond: (user_id = '17'::bigint)
+	              Index Searches: 1
+	              Buffers: shared hit=1 read=78
+	              I/O Timings: shared read=1.138
+2026-12-04 10:56:23.725 UTC [150] LOG:  duration: 7.090 ms  plan:
+	Query Text: SELECT count(*), coalesce(sum(total), 0) FROM orders WHERE user_id = $1
+	Query Parameters: $1 = '3'
+	Aggregate  (cost=125.23..125.24 rows=1 width=40) (actual rows=1.00 loops=1)
+	  Buffers: shared hit=7391
+	  ->  Bitmap Heap Scan on orders  (cost=4.67..125.08 rows=31 width=6) (actual rows=20000.00 loops=1)
+	        Recheck Cond: (user_id = $1)
+	        Heap Blocks: exact=7312
+	        Buffers: shared hit=7391
+	        ->  Bitmap Index Scan on orders_user_created  (cost=0.00..4.66 rows=31 width=0) (actual rows=20000.00 loops=1)
+	              Index Cond: (user_id = $1)
+	              Index Searches: 1
+	              Buffers: shared hit=79

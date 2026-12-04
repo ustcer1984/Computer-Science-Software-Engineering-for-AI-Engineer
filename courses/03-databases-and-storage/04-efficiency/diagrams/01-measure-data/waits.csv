@@ -1,0 +1,35 @@
+run,kind,key,samples_seen,sampler_ticks
+baseline,wait,CPU (no wait event),4152,1059
+baseline,wait,Client:ClientRead,380,1059
+baseline,wait,IPC:BgworkerShutdown,281,1059
+baseline,wait,IO:BuffileWrite,17,1059
+baseline,wait,IO:BuffileRead,5,1059
+baseline,wait,IO:DsmAllocate,2,1059
+baseline,wait,IPC:ParallelFinish,1,1059
+baseline,wait,IPC:ExecuteGather,1,1059
+baseline,query,product sales by product_id,3092,1059
+baseline,query,report: revenue by category and month,607,1059
+baseline,query,summary: all orders of a user,535,1059
+baseline,query,history: items of one order (N+1),393,1059
+baseline,query,profile: user by id,116,1059
+baseline,query,history: 10 latest orders,96,1059
+index,wait,CPU (no wait event),1399,616
+index,wait,Client:ClientRead,236,616
+index,wait,IO:BuffileWrite,13,616
+index,wait,IO:BuffileRead,7,616
+index,query,report: revenue by category and month,553,616
+index,query,summary: all orders of a user,451,616
+index,query,history: items of one order (N+1),432,616
+index,query,profile: user by id,108,616
+index,query,history: 10 latest orders,86,616
+index,query,product sales by product_id,25,616
+index+batch,wait,CPU (no wait event),1308,445
+index+batch,wait,Client:ClientRead,131,445
+index+batch,wait,IO:BuffileWrite,15,445
+index+batch,wait,IO:BuffileRead,3,445
+index+batch,query,report: revenue by category and month,519,445
+index+batch,query,summary: all orders of a user,438,445
+index+batch,query,"history: items, one batch",273,445
+index+batch,query,profile: user by id,101,445
+index+batch,query,history: 10 latest orders,92,445
+index+batch,query,product sales by product_id,34,445

@@ -1,0 +1,5 @@
+loaded in 60 s
+('order_items', 2992230, '502 MB')
+('orders', 1000000, '205 MB')
+('products', 10000, '952 kB')
+('users', 100000, '10 MB')
