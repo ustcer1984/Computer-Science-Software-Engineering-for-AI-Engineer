@@ -1,0 +1,1009 @@
+instance,deployment,class,hour_utc,write_iops,write_latency_ms
+single-az,Single-AZ,db.t4g.micro,2026-11-20T08:00,2.3289,0.6145
+single-az,Single-AZ,db.t4g.micro,2026-11-20T09:00,2.3418,0.6203
+single-az,Single-AZ,db.t4g.micro,2026-11-20T10:00,2.3529,0.601
+single-az,Single-AZ,db.t4g.micro,2026-11-20T11:00,2.3455,0.6709
+single-az,Single-AZ,db.t4g.micro,2026-11-20T12:00,2.3446,0.7029
+single-az,Single-AZ,db.t4g.micro,2026-11-20T13:00,2.3709,0.5829
+single-az,Single-AZ,db.t4g.micro,2026-11-20T14:00,2.3329,0.5402
+single-az,Single-AZ,db.t4g.micro,2026-11-20T15:00,2.3073,0.5622
+single-az,Single-AZ,db.t4g.micro,2026-11-20T16:00,2.2949,0.6293
+single-az,Single-AZ,db.t4g.micro,2026-11-20T17:00,2.2896,0.5781
+single-az,Single-AZ,db.t4g.micro,2026-11-20T18:00,2.2761,0.6112
+single-az,Single-AZ,db.t4g.micro,2026-11-20T19:00,2.272,0.6752
+single-az,Single-AZ,db.t4g.micro,2026-11-20T20:00,2.2749,0.5281
+single-az,Single-AZ,db.t4g.micro,2026-11-20T21:00,2.3498,0.6125
+single-az,Single-AZ,db.t4g.micro,2026-11-20T22:00,2.3521,0.5896
+single-az,Single-AZ,db.t4g.micro,2026-11-20T23:00,2.3295,0.5191
+single-az,Single-AZ,db.t4g.micro,2026-11-21T00:00,2.3549,0.583
+single-az,Single-AZ,db.t4g.micro,2026-11-21T01:00,2.3261,0.5971
+single-az,Single-AZ,db.t4g.micro,2026-11-21T02:00,2.3073,0.5065
+single-az,Single-AZ,db.t4g.micro,2026-11-21T03:00,2.3485,0.6135
+single-az,Single-AZ,db.t4g.micro,2026-11-21T04:00,2.3471,0.5336
+single-az,Single-AZ,db.t4g.micro,2026-11-21T05:00,2.3399,0.5617
+single-az,Single-AZ,db.t4g.micro,2026-11-21T06:00,2.3135,0.6483
+single-az,Single-AZ,db.t4g.micro,2026-11-21T07:00,2.3097,0.458
+single-az,Single-AZ,db.t4g.micro,2026-11-21T08:00,2.341,0.6194
+single-az,Single-AZ,db.t4g.micro,2026-11-21T09:00,2.3625,0.5554
+single-az,Single-AZ,db.t4g.micro,2026-11-21T10:00,2.3325,0.5268
+single-az,Single-AZ,db.t4g.micro,2026-11-21T11:00,2.3366,0.5619
+single-az,Single-AZ,db.t4g.micro,2026-11-21T12:00,2.3199,0.5388
+single-az,Single-AZ,db.t4g.micro,2026-11-21T13:00,2.2808,0.5242
+single-az,Single-AZ,db.t4g.micro,2026-11-21T14:00,2.3037,0.5706
+single-az,Single-AZ,db.t4g.micro,2026-11-21T15:00,2.3136,0.5796
+single-az,Single-AZ,db.t4g.micro,2026-11-21T16:00,2.3588,0.7212
+single-az,Single-AZ,db.t4g.micro,2026-11-21T17:00,2.3313,0.5963
+single-az,Single-AZ,db.t4g.micro,2026-11-21T18:00,2.347,0.6027
+single-az,Single-AZ,db.t4g.micro,2026-11-21T19:00,2.2943,0.6392
+single-az,Single-AZ,db.t4g.micro,2026-11-21T20:00,2.3168,0.5642
+single-az,Single-AZ,db.t4g.micro,2026-11-21T21:00,2.3057,0.6538
+single-az,Single-AZ,db.t4g.micro,2026-11-21T22:00,2.3194,0.5111
+single-az,Single-AZ,db.t4g.micro,2026-11-21T23:00,2.3225,0.6174
+single-az,Single-AZ,db.t4g.micro,2026-11-22T00:00,2.3243,0.5513
+single-az,Single-AZ,db.t4g.micro,2026-11-22T01:00,2.3258,0.7192
+single-az,Single-AZ,db.t4g.micro,2026-11-22T02:00,2.2961,0.4859
+single-az,Single-AZ,db.t4g.micro,2026-11-22T03:00,2.3169,0.6103
+single-az,Single-AZ,db.t4g.micro,2026-11-22T04:00,2.3079,2.7455
+single-az,Single-AZ,db.t4g.micro,2026-11-22T05:00,2.2905,0.5196
+single-az,Single-AZ,db.t4g.micro,2026-11-22T06:00,2.3018,0.543
+single-az,Single-AZ,db.t4g.micro,2026-11-22T07:00,2.3064,0.5318
+single-az,Single-AZ,db.t4g.micro,2026-11-22T08:00,2.3188,0.5492
+single-az,Single-AZ,db.t4g.micro,2026-11-22T09:00,2.3113,0.6948
+single-az,Single-AZ,db.t4g.micro,2026-11-22T10:00,2.296,0.5539
+single-az,Single-AZ,db.t4g.micro,2026-11-22T11:00,2.3107,0.6072
+single-az,Single-AZ,db.t4g.micro,2026-11-22T12:00,2.3241,0.4801
+single-az,Single-AZ,db.t4g.micro,2026-11-22T13:00,2.3162,0.5979
+single-az,Single-AZ,db.t4g.micro,2026-11-22T14:00,2.2935,0.5151
+single-az,Single-AZ,db.t4g.micro,2026-11-22T15:00,2.2761,0.6527
+single-az,Single-AZ,db.t4g.micro,2026-11-22T16:00,2.2925,0.5053
+single-az,Single-AZ,db.t4g.micro,2026-11-22T17:00,2.3118,0.5164
+single-az,Single-AZ,db.t4g.micro,2026-11-22T18:00,2.3014,0.5904
+single-az,Single-AZ,db.t4g.micro,2026-11-22T19:00,2.3232,0.5345
+single-az,Single-AZ,db.t4g.micro,2026-11-22T20:00,2.3268,0.4716
+single-az,Single-AZ,db.t4g.micro,2026-11-22T21:00,2.3203,0.5043
+single-az,Single-AZ,db.t4g.micro,2026-11-22T22:00,2.3078,0.5353
+single-az,Single-AZ,db.t4g.micro,2026-11-22T23:00,2.3088,0.635
+single-az,Single-AZ,db.t4g.micro,2026-11-23T00:00,2.3524,0.5941
+single-az,Single-AZ,db.t4g.micro,2026-11-23T01:00,2.2861,0.6333
+single-az,Single-AZ,db.t4g.micro,2026-11-23T02:00,2.2716,0.5377
+single-az,Single-AZ,db.t4g.micro,2026-11-23T03:00,2.3168,0.6198
+single-az,Single-AZ,db.t4g.micro,2026-11-23T04:00,2.2854,0.5391
+single-az,Single-AZ,db.t4g.micro,2026-11-23T05:00,2.2958,0.6213
+single-az,Single-AZ,db.t4g.micro,2026-11-23T06:00,2.3036,0.5231
+single-az,Single-AZ,db.t4g.micro,2026-11-23T07:00,2.3046,0.5112
+single-az,Single-AZ,db.t4g.micro,2026-11-23T08:00,2.3177,0.5608
+single-az,Single-AZ,db.t4g.micro,2026-11-23T09:00,2.3097,0.5962
+single-az,Single-AZ,db.t4g.micro,2026-11-23T10:00,2.3427,0.5661
+single-az,Single-AZ,db.t4g.micro,2026-11-23T11:00,2.3442,0.5258
+single-az,Single-AZ,db.t4g.micro,2026-11-23T12:00,2.3582,0.6168
+single-az,Single-AZ,db.t4g.micro,2026-11-23T13:00,2.3439,0.5624
+single-az,Single-AZ,db.t4g.micro,2026-11-23T14:00,2.3398,0.4826
+single-az,Single-AZ,db.t4g.micro,2026-11-23T15:00,2.3469,0.4655
+single-az,Single-AZ,db.t4g.micro,2026-11-23T16:00,2.3345,0.4597
+single-az,Single-AZ,db.t4g.micro,2026-11-23T17:00,2.3463,0.4707
+single-az,Single-AZ,db.t4g.micro,2026-11-23T18:00,2.3533,0.5051
+single-az,Single-AZ,db.t4g.micro,2026-11-23T19:00,10.296,0.7018
+single-az,Single-AZ,db.t4g.micro,2026-11-23T20:00,2.3488,0.4856
+single-az,Single-AZ,db.t4g.micro,2026-11-23T21:00,2.3941,0.5487
+single-az,Single-AZ,db.t4g.micro,2026-11-23T22:00,2.5422,0.585
+single-az,Single-AZ,db.t4g.micro,2026-11-23T23:00,2.407,0.5356
+single-az,Single-AZ,db.t4g.micro,2026-11-24T00:00,2.3891,0.5596
+single-az,Single-AZ,db.t4g.micro,2026-11-24T01:00,2.392,0.6364
+single-az,Single-AZ,db.t4g.micro,2026-11-24T02:00,2.3487,0.6805
+single-az,Single-AZ,db.t4g.micro,2026-11-24T03:00,2.3231,0.6113
+single-az,Single-AZ,db.t4g.micro,2026-11-24T04:00,2.3129,0.5282
+single-az,Single-AZ,db.t4g.micro,2026-11-24T05:00,2.2961,0.5224
+single-az,Single-AZ,db.t4g.micro,2026-11-24T06:00,2.3109,0.6143
+single-az,Single-AZ,db.t4g.micro,2026-11-24T07:00,2.2958,0.4709
+single-az,Single-AZ,db.t4g.micro,2026-11-24T08:00,2.3013,0.5147
+single-az,Single-AZ,db.t4g.micro,2026-11-24T09:00,2.3663,0.4888
+single-az,Single-AZ,db.t4g.micro,2026-11-24T10:00,2.3271,0.6073
+single-az,Single-AZ,db.t4g.micro,2026-11-24T11:00,2.3224,0.4956
+single-az,Single-AZ,db.t4g.micro,2026-11-24T12:00,2.3238,0.4954
+single-az,Single-AZ,db.t4g.micro,2026-11-24T13:00,2.3298,0.6429
+single-az,Single-AZ,db.t4g.micro,2026-11-24T14:00,2.3031,0.7196
+single-az,Single-AZ,db.t4g.micro,2026-11-24T15:00,2.2942,0.6673
+single-az,Single-AZ,db.t4g.micro,2026-11-24T16:00,2.3112,0.5558
+single-az,Single-AZ,db.t4g.micro,2026-11-24T17:00,2.3175,0.6168
+single-az,Single-AZ,db.t4g.micro,2026-11-24T18:00,11.1995,0.7264
+single-az,Single-AZ,db.t4g.micro,2026-11-24T19:00,9.0118,0.5653
+single-az,Single-AZ,db.t4g.micro,2026-11-24T20:00,3.6132,0.7497
+single-az,Single-AZ,db.t4g.micro,2026-11-24T21:00,2.375,0.6343
+single-az,Single-AZ,db.t4g.micro,2026-11-24T22:00,2.3408,0.569
+single-az,Single-AZ,db.t4g.micro,2026-11-24T23:00,2.3607,0.4791
+single-az,Single-AZ,db.t4g.micro,2026-11-25T00:00,2.356,0.591
+single-az,Single-AZ,db.t4g.micro,2026-11-25T01:00,2.3291,0.5276
+single-az,Single-AZ,db.t4g.micro,2026-11-25T02:00,2.3345,0.5314
+single-az,Single-AZ,db.t4g.micro,2026-11-25T03:00,2.3236,0.5645
+single-az,Single-AZ,db.t4g.micro,2026-11-25T04:00,2.3122,0.5214
+single-az,Single-AZ,db.t4g.micro,2026-11-25T05:00,2.3295,0.4837
+single-az,Single-AZ,db.t4g.micro,2026-11-25T06:00,2.352,0.5202
+single-az,Single-AZ,db.t4g.micro,2026-11-25T07:00,2.3531,0.5752
+single-az,Single-AZ,db.t4g.micro,2026-11-25T08:00,2.3575,0.5711
+single-az,Single-AZ,db.t4g.micro,2026-11-25T09:00,2.3058,0.4602
+single-az,Single-AZ,db.t4g.micro,2026-11-25T10:00,2.3254,0.5764
+single-az,Single-AZ,db.t4g.micro,2026-11-25T11:00,2.2915,0.5481
+single-az,Single-AZ,db.t4g.micro,2026-11-25T12:00,2.3193,0.5589
+single-az,Single-AZ,db.t4g.micro,2026-11-25T13:00,2.3171,0.6236
+single-az,Single-AZ,db.t4g.micro,2026-11-25T14:00,2.3296,0.4366
+single-az,Single-AZ,db.t4g.micro,2026-11-25T15:00,2.3374,0.5647
+single-az,Single-AZ,db.t4g.micro,2026-11-25T16:00,2.2994,0.6711
+single-az,Single-AZ,db.t4g.micro,2026-11-25T17:00,2.316,0.65
+single-az,Single-AZ,db.t4g.micro,2026-11-25T18:00,2.3215,0.5761
+single-az,Single-AZ,db.t4g.micro,2026-11-25T19:00,2.3299,0.566
+single-az,Single-AZ,db.t4g.micro,2026-11-25T20:00,2.31,0.4967
+single-az,Single-AZ,db.t4g.micro,2026-11-25T21:00,2.3231,0.5183
+single-az,Single-AZ,db.t4g.micro,2026-11-25T22:00,2.3059,0.5289
+single-az,Single-AZ,db.t4g.micro,2026-11-25T23:00,2.3485,0.4745
+single-az,Single-AZ,db.t4g.micro,2026-11-26T00:00,2.3369,0.6208
+single-az,Single-AZ,db.t4g.micro,2026-11-26T01:00,2.3438,0.5492
+single-az,Single-AZ,db.t4g.micro,2026-11-26T02:00,2.3332,0.5493
+single-az,Single-AZ,db.t4g.micro,2026-11-26T03:00,2.3164,0.5451
+single-az,Single-AZ,db.t4g.micro,2026-11-26T04:00,2.3318,0.5676
+single-az,Single-AZ,db.t4g.micro,2026-11-26T05:00,2.2961,0.5755
+single-az,Single-AZ,db.t4g.micro,2026-11-26T06:00,2.3242,0.4217
+single-az,Single-AZ,db.t4g.micro,2026-11-26T07:00,2.2908,0.5432
+single-az,Single-AZ,db.t4g.micro,2026-11-26T08:00,2.2979,0.596
+single-az,Single-AZ,db.t4g.micro,2026-11-26T09:00,2.3116,0.6827
+single-az,Single-AZ,db.t4g.micro,2026-11-26T10:00,2.2972,0.5659
+single-az,Single-AZ,db.t4g.micro,2026-11-26T11:00,2.3159,0.523
+single-az,Single-AZ,db.t4g.micro,2026-11-26T12:00,2.3735,0.4884
+single-az,Single-AZ,db.t4g.micro,2026-11-26T13:00,2.3052,0.5205
+single-az,Single-AZ,db.t4g.micro,2026-11-26T14:00,2.3555,0.4355
+single-az,Single-AZ,db.t4g.micro,2026-11-26T15:00,2.4064,0.5005
+single-az,Single-AZ,db.t4g.micro,2026-11-26T16:00,2.3835,0.5122
+single-az,Single-AZ,db.t4g.micro,2026-11-26T17:00,2.3858,0.5506
+single-az,Single-AZ,db.t4g.micro,2026-11-26T18:00,2.3581,0.4545
+single-az,Single-AZ,db.t4g.micro,2026-11-26T19:00,2.3474,0.5293
+single-az,Single-AZ,db.t4g.micro,2026-11-26T20:00,2.3418,0.5598
+single-az,Single-AZ,db.t4g.micro,2026-11-26T21:00,2.3771,0.4602
+single-az,Single-AZ,db.t4g.micro,2026-11-26T22:00,2.3386,0.5574
+single-az,Single-AZ,db.t4g.micro,2026-11-26T23:00,2.3211,0.4761
+single-az,Single-AZ,db.t4g.micro,2026-11-27T00:00,2.3189,0.5057
+single-az,Single-AZ,db.t4g.micro,2026-11-27T01:00,2.3619,0.5015
+single-az,Single-AZ,db.t4g.micro,2026-11-27T02:00,2.3753,0.5547
+single-az,Single-AZ,db.t4g.micro,2026-11-27T03:00,2.3981,0.4699
+single-az,Single-AZ,db.t4g.micro,2026-11-27T04:00,2.3423,1.3265
+single-az,Single-AZ,db.t4g.micro,2026-11-27T05:00,2.4201,0.4933
+single-az,Single-AZ,db.t4g.micro,2026-11-27T06:00,2.3824,0.5012
+single-az,Single-AZ,db.t4g.micro,2026-11-27T07:00,2.3861,0.5333
+single-az,Single-AZ,db.t4g.micro,2026-11-27T08:00,2.3594,0.5223
+single-az,Single-AZ,db.t4g.micro,2026-11-27T09:00,2.3306,0.5032
+single-az,Single-AZ,db.t4g.micro,2026-11-27T10:00,2.321,0.5674
+single-az,Single-AZ,db.t4g.micro,2026-11-27T11:00,2.3172,0.4749
+single-az,Single-AZ,db.t4g.micro,2026-11-27T12:00,2.3428,0.5403
+single-az,Single-AZ,db.t4g.micro,2026-11-27T13:00,11.3187,0.7107
+single-az,Single-AZ,db.t4g.micro,2026-11-27T14:00,2.3606,0.6502
+single-az,Single-AZ,db.t4g.micro,2026-11-27T15:00,2.3454,0.4838
+single-az,Single-AZ,db.t4g.micro,2026-11-27T16:00,2.3467,0.5114
+single-az,Single-AZ,db.t4g.micro,2026-11-27T17:00,2.3445,0.6361
+single-az,Single-AZ,db.t4g.micro,2026-11-27T18:00,2.3264,0.4553
+single-az,Single-AZ,db.t4g.micro,2026-11-27T19:00,2.3474,0.4893
+single-az,Single-AZ,db.t4g.micro,2026-11-27T20:00,2.3548,0.65
+single-az,Single-AZ,db.t4g.micro,2026-11-27T21:00,2.3276,0.5608
+single-az,Single-AZ,db.t4g.micro,2026-11-27T22:00,2.3288,0.4276
+single-az,Single-AZ,db.t4g.micro,2026-11-27T23:00,2.3502,0.5164
+single-az,Single-AZ,db.t4g.micro,2026-11-28T00:00,2.3191,0.4803
+single-az,Single-AZ,db.t4g.micro,2026-11-28T01:00,2.2938,0.5233
+single-az,Single-AZ,db.t4g.micro,2026-11-28T02:00,2.2842,0.528
+single-az,Single-AZ,db.t4g.micro,2026-11-28T03:00,2.2878,0.5986
+single-az,Single-AZ,db.t4g.micro,2026-11-28T04:00,2.2812,0.5153
+single-az,Single-AZ,db.t4g.micro,2026-11-28T05:00,2.326,0.4653
+single-az,Single-AZ,db.t4g.micro,2026-11-28T06:00,2.3169,0.4045
+single-az,Single-AZ,db.t4g.micro,2026-11-28T07:00,2.2797,0.5279
+single-az,Single-AZ,db.t4g.micro,2026-11-28T08:00,2.2713,0.5117
+single-az,Single-AZ,db.t4g.micro,2026-11-28T09:00,2.3074,0.4555
+single-az,Single-AZ,db.t4g.micro,2026-11-28T10:00,2.2758,0.4254
+single-az,Single-AZ,db.t4g.micro,2026-11-28T11:00,2.2759,0.4831
+single-az,Single-AZ,db.t4g.micro,2026-11-28T12:00,2.2875,0.4724
+single-az,Single-AZ,db.t4g.micro,2026-11-28T13:00,2.2947,0.6204
+single-az,Single-AZ,db.t4g.micro,2026-11-28T14:00,2.297,0.5468
+single-az,Single-AZ,db.t4g.micro,2026-11-28T15:00,2.2866,0.4491
+single-az,Single-AZ,db.t4g.micro,2026-11-28T16:00,2.2943,0.5755
+single-az,Single-AZ,db.t4g.micro,2026-11-28T17:00,2.2698,0.5526
+single-az,Single-AZ,db.t4g.micro,2026-11-28T18:00,2.2853,0.4982
+single-az,Single-AZ,db.t4g.micro,2026-11-28T19:00,2.2826,0.5393
+single-az,Single-AZ,db.t4g.micro,2026-11-28T20:00,2.3394,0.4685
+single-az,Single-AZ,db.t4g.micro,2026-11-28T21:00,2.3164,0.5117
+single-az,Single-AZ,db.t4g.micro,2026-11-28T22:00,2.3094,0.5324
+single-az,Single-AZ,db.t4g.micro,2026-11-28T23:00,2.3093,0.4217
+single-az,Single-AZ,db.t4g.micro,2026-11-29T00:00,2.2838,0.5412
+single-az,Single-AZ,db.t4g.micro,2026-11-29T01:00,2.279,0.4375
+single-az,Single-AZ,db.t4g.micro,2026-11-29T02:00,2.2743,0.4356
+single-az,Single-AZ,db.t4g.micro,2026-11-29T03:00,2.2835,0.5626
+single-az,Single-AZ,db.t4g.micro,2026-11-29T04:00,2.2712,0.6518
+single-az,Single-AZ,db.t4g.micro,2026-11-29T05:00,2.2867,0.463
+single-az,Single-AZ,db.t4g.micro,2026-11-29T06:00,2.2682,0.4296
+single-az,Single-AZ,db.t4g.micro,2026-11-29T07:00,2.251,0.4936
+single-az,Single-AZ,db.t4g.micro,2026-11-29T08:00,2.2723,0.5507
+single-az,Single-AZ,db.t4g.micro,2026-11-29T09:00,2.2992,0.5573
+single-az,Single-AZ,db.t4g.micro,2026-11-29T10:00,2.2874,0.6256
+single-az,Single-AZ,db.t4g.micro,2026-11-29T11:00,2.2814,0.6091
+single-az,Single-AZ,db.t4g.micro,2026-11-29T12:00,2.2874,0.507
+single-az,Single-AZ,db.t4g.micro,2026-11-29T13:00,2.2684,0.589
+single-az,Single-AZ,db.t4g.micro,2026-11-29T14:00,2.2841,0.5875
+single-az,Single-AZ,db.t4g.micro,2026-11-29T15:00,2.2885,0.5369
+single-az,Single-AZ,db.t4g.micro,2026-11-29T16:00,2.2705,0.545
+single-az,Single-AZ,db.t4g.micro,2026-11-29T17:00,2.2719,0.6486
+single-az,Single-AZ,db.t4g.micro,2026-11-29T18:00,2.2926,0.5989
+single-az,Single-AZ,db.t4g.micro,2026-11-29T19:00,2.272,0.6485
+single-az,Single-AZ,db.t4g.micro,2026-11-29T20:00,2.2746,0.6073
+single-az,Single-AZ,db.t4g.micro,2026-11-29T21:00,2.2765,0.5404
+single-az,Single-AZ,db.t4g.micro,2026-11-29T22:00,2.2691,0.4533
+single-az,Single-AZ,db.t4g.micro,2026-11-29T23:00,2.2777,0.5808
+single-az,Single-AZ,db.t4g.micro,2026-11-30T00:00,2.287,0.6141
+single-az,Single-AZ,db.t4g.micro,2026-11-30T01:00,2.2858,0.5241
+single-az,Single-AZ,db.t4g.micro,2026-11-30T02:00,2.2702,0.5308
+single-az,Single-AZ,db.t4g.micro,2026-11-30T03:00,2.2957,0.5225
+single-az,Single-AZ,db.t4g.micro,2026-11-30T04:00,2.3022,0.6008
+single-az,Single-AZ,db.t4g.micro,2026-11-30T05:00,2.3096,0.5429
+single-az,Single-AZ,db.t4g.micro,2026-11-30T06:00,2.2694,0.5112
+single-az,Single-AZ,db.t4g.micro,2026-11-30T07:00,2.3078,0.47
+single-az,Single-AZ,db.t4g.micro,2026-11-30T08:00,2.2687,0.5273
+single-az,Single-AZ,db.t4g.micro,2026-11-30T09:00,2.3085,0.5286
+single-az,Single-AZ,db.t4g.micro,2026-11-30T10:00,2.3096,0.5462
+single-az,Single-AZ,db.t4g.micro,2026-11-30T11:00,2.3212,0.5373
+single-az,Single-AZ,db.t4g.micro,2026-11-30T12:00,2.3089,0.6699
+single-az,Single-AZ,db.t4g.micro,2026-11-30T13:00,2.3144,0.6124
+single-az,Single-AZ,db.t4g.micro,2026-11-30T14:00,2.2972,0.5369
+single-az,Single-AZ,db.t4g.micro,2026-11-30T15:00,2.3205,0.5508
+single-az,Single-AZ,db.t4g.micro,2026-11-30T16:00,10.7027,0.6915
+single-az,Single-AZ,db.t4g.micro,2026-11-30T17:00,3.6886,0.8816
+single-az,Single-AZ,db.t4g.micro,2026-11-30T18:00,2.338,0.5229
+single-az,Single-AZ,db.t4g.micro,2026-11-30T19:00,2.3099,0.4662
+single-az,Single-AZ,db.t4g.micro,2026-11-30T20:00,2.3411,0.6035
+single-az,Single-AZ,db.t4g.micro,2026-11-30T21:00,2.3534,0.5167
+single-az,Single-AZ,db.t4g.micro,2026-11-30T22:00,2.3415,0.7236
+single-az,Single-AZ,db.t4g.micro,2026-11-30T23:00,2.3232,0.6386
+single-az,Single-AZ,db.t4g.micro,2026-12-01T00:00,2.3174,0.472
+single-az,Single-AZ,db.t4g.micro,2026-12-01T01:00,2.3096,0.6641
+single-az,Single-AZ,db.t4g.micro,2026-12-01T02:00,2.3169,0.5597
+single-az,Single-AZ,db.t4g.micro,2026-12-01T03:00,2.3016,0.5837
+single-az,Single-AZ,db.t4g.micro,2026-12-01T04:00,2.3162,0.4961
+single-az,Single-AZ,db.t4g.micro,2026-12-01T05:00,2.3111,0.6139
+single-az,Single-AZ,db.t4g.micro,2026-12-01T06:00,2.3239,0.5571
+single-az,Single-AZ,db.t4g.micro,2026-12-01T07:00,2.2999,0.6962
+single-az,Single-AZ,db.t4g.micro,2026-12-01T08:00,2.304,0.7392
+single-az,Single-AZ,db.t4g.micro,2026-12-01T09:00,2.3158,0.7433
+single-az,Single-AZ,db.t4g.micro,2026-12-01T10:00,2.3098,0.6517
+single-az,Single-AZ,db.t4g.micro,2026-12-01T11:00,2.2978,0.6957
+single-az,Single-AZ,db.t4g.micro,2026-12-01T12:00,2.2884,0.5435
+single-az,Single-AZ,db.t4g.micro,2026-12-01T13:00,2.3225,0.5915
+single-az,Single-AZ,db.t4g.micro,2026-12-01T14:00,12.0787,0.7714
+single-az,Single-AZ,db.t4g.micro,2026-12-01T15:00,2.8375,0.6508
+single-az,Single-AZ,db.t4g.micro,2026-12-01T16:00,2.5118,0.6903
+single-az,Single-AZ,db.t4g.micro,2026-12-01T17:00,2.3629,0.6468
+single-az,Single-AZ,db.t4g.micro,2026-12-01T18:00,2.3482,0.5999
+single-az,Single-AZ,db.t4g.micro,2026-12-01T19:00,2.3807,0.595
+single-az,Single-AZ,db.t4g.micro,2026-12-01T20:00,2.3591,0.5285
+single-az,Single-AZ,db.t4g.micro,2026-12-01T21:00,2.3322,0.6567
+single-az,Single-AZ,db.t4g.micro,2026-12-01T22:00,2.312,0.6549
+single-az,Single-AZ,db.t4g.micro,2026-12-01T23:00,2.3095,0.5214
+single-az,Single-AZ,db.t4g.micro,2026-12-02T00:00,2.3017,0.62
+single-az,Single-AZ,db.t4g.micro,2026-12-02T01:00,2.3093,0.501
+single-az,Single-AZ,db.t4g.micro,2026-12-02T02:00,2.296,0.556
+single-az,Single-AZ,db.t4g.micro,2026-12-02T03:00,2.2965,0.5405
+single-az,Single-AZ,db.t4g.micro,2026-12-02T04:00,2.2888,0.5701
+single-az,Single-AZ,db.t4g.micro,2026-12-02T05:00,2.3115,0.5612
+single-az,Single-AZ,db.t4g.micro,2026-12-02T06:00,2.3123,0.5918
+single-az,Single-AZ,db.t4g.micro,2026-12-02T07:00,2.3413,0.5138
+single-az,Single-AZ,db.t4g.micro,2026-12-02T08:00,2.3051,0.6033
+single-az,Single-AZ,db.t4g.micro,2026-12-02T09:00,2.313,0.5474
+single-az,Single-AZ,db.t4g.micro,2026-12-02T10:00,2.306,0.7736
+single-az,Single-AZ,db.t4g.micro,2026-12-02T11:00,2.3282,0.6122
+single-az,Single-AZ,db.t4g.micro,2026-12-02T12:00,2.3189,0.8396
+single-az,Single-AZ,db.t4g.micro,2026-12-02T13:00,2.2883,0.623
+single-az,Single-AZ,db.t4g.micro,2026-12-02T14:00,2.3079,0.6942
+single-az,Single-AZ,db.t4g.micro,2026-12-02T15:00,2.3195,0.591
+single-az,Single-AZ,db.t4g.micro,2026-12-02T16:00,2.2729,0.7803
+single-az,Single-AZ,db.t4g.micro,2026-12-02T17:00,2.3144,0.6289
+single-az,Single-AZ,db.t4g.micro,2026-12-02T18:00,2.2905,0.6929
+single-az,Single-AZ,db.t4g.micro,2026-12-02T19:00,2.3038,0.6586
+single-az,Single-AZ,db.t4g.micro,2026-12-02T20:00,2.292,0.8798
+single-az,Single-AZ,db.t4g.micro,2026-12-02T21:00,2.3165,0.6113
+single-az,Single-AZ,db.t4g.micro,2026-12-02T22:00,2.2912,0.6776
+single-az,Single-AZ,db.t4g.micro,2026-12-02T23:00,2.3121,0.6125
+single-az,Single-AZ,db.t4g.micro,2026-12-03T00:00,2.3161,0.6745
+single-az,Single-AZ,db.t4g.micro,2026-12-03T01:00,2.2926,0.5295
+single-az,Single-AZ,db.t4g.micro,2026-12-03T02:00,2.2926,0.6037
+single-az,Single-AZ,db.t4g.micro,2026-12-03T03:00,2.2968,0.5883
+single-az,Single-AZ,db.t4g.micro,2026-12-03T04:00,2.2854,1.2048
+single-az,Single-AZ,db.t4g.micro,2026-12-03T05:00,2.2994,0.5251
+single-az,Single-AZ,db.t4g.micro,2026-12-03T06:00,2.2959,0.5777
+single-az,Single-AZ,db.t4g.micro,2026-12-03T07:00,2.2858,0.4674
+single-az,Single-AZ,db.t4g.micro,2026-12-03T08:00,2.3102,0.6107
+single-az,Single-AZ,db.t4g.micro,2026-12-03T09:00,2.3022,0.6376
+single-az,Single-AZ,db.t4g.micro,2026-12-03T10:00,2.291,0.614
+single-az,Single-AZ,db.t4g.micro,2026-12-03T11:00,2.2883,0.5552
+single-az,Single-AZ,db.t4g.micro,2026-12-03T12:00,2.3151,0.5821
+single-az,Single-AZ,db.t4g.micro,2026-12-03T13:00,2.3114,0.6666
+single-az,Single-AZ,db.t4g.micro,2026-12-03T14:00,2.3121,0.5641
+single-az,Single-AZ,db.t4g.micro,2026-12-03T15:00,2.3036,0.6742
+single-az,Single-AZ,db.t4g.micro,2026-12-03T16:00,2.3007,0.568
+single-az,Single-AZ,db.t4g.micro,2026-12-03T17:00,4.2543,0.6431
+single-az,Single-AZ,db.t4g.micro,2026-12-03T18:00,11.4043,1.0092
+single-az,Single-AZ,db.t4g.micro,2026-12-03T19:00,2.3293,0.6202
+single-az,Single-AZ,db.t4g.micro,2026-12-03T20:00,2.3333,0.71
+single-az,Single-AZ,db.t4g.micro,2026-12-03T21:00,2.3273,0.5451
+single-az,Single-AZ,db.t4g.micro,2026-12-03T22:00,2.2913,0.5094
+single-az,Single-AZ,db.t4g.micro,2026-12-03T23:00,2.3174,0.6353
+single-az,Single-AZ,db.t4g.micro,2026-12-04T00:00,2.3019,0.5319
+single-az,Single-AZ,db.t4g.micro,2026-12-04T01:00,2.3002,0.5359
+single-az,Single-AZ,db.t4g.micro,2026-12-04T02:00,2.3091,0.4923
+single-az,Single-AZ,db.t4g.micro,2026-12-04T03:00,2.2812,0.6278
+single-az,Single-AZ,db.t4g.micro,2026-12-04T04:00,2.2975,0.7397
+single-az,Single-AZ,db.t4g.micro,2026-12-04T05:00,2.3158,0.4463
+single-az,Single-AZ,db.t4g.micro,2026-12-04T06:00,2.2805,0.5211
+single-az,Single-AZ,db.t4g.micro,2026-12-04T07:00,2.2884,0.5496
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T08:00,1.7439,3.2541
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T09:00,1.721,2.8912
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T10:00,1.7237,3.0891
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T11:00,1.7075,3.0861
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T12:00,1.7198,3.1798
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T13:00,1.7395,3.2191
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T14:00,2.0837,3.0853
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T15:00,1.7863,2.9467
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T16:00,1.7463,3.2157
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T17:00,1.7011,3.2911
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T18:00,1.7186,2.8127
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T19:00,1.7032,2.8944
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T20:00,1.7411,2.9287
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T21:00,1.7246,2.8132
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T22:00,1.7273,2.7712
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-20T23:00,1.7068,2.7992
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T00:00,1.7151,2.7417
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T01:00,1.7434,2.6904
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T02:00,1.7274,2.6792
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T03:00,1.6977,2.7413
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T04:00,1.7149,2.378
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T05:00,1.6889,2.4967
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T06:00,1.6667,2.5115
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T07:00,1.6792,2.6106
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T08:00,1.6876,2.5337
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T09:00,1.7305,2.6477
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T10:00,1.6919,2.4502
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T11:00,1.6693,2.8154
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T12:00,1.7725,2.5048
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T13:00,1.6735,2.511
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T14:00,1.6819,2.3491
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T15:00,1.6842,2.6038
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T16:00,1.7007,2.2965
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T17:00,1.6974,2.5171
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T18:00,1.7059,2.4193
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T19:00,1.7135,2.5337
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T20:00,1.7292,2.3911
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T21:00,1.6834,2.6501
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T22:00,1.6956,2.4375
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-21T23:00,1.6974,2.7505
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T00:00,1.6913,2.4245
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T01:00,1.7345,2.4589
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T02:00,1.6982,2.5939
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T03:00,1.6751,2.4687
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T04:00,1.715,2.4955
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T05:00,1.6818,2.5706
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T06:00,1.7129,2.6226
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T07:00,2.0818,2.5185
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T08:00,1.7011,2.5122
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T09:00,1.6779,2.5339
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T10:00,1.7342,2.4863
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T11:00,2.0583,2.5164
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T12:00,1.6835,2.6236
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T13:00,1.7053,2.4859
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T14:00,1.6877,2.8382
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T15:00,1.7162,2.6404
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T16:00,1.6871,2.5584
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T17:00,1.6724,2.6891
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T18:00,1.6754,2.7171
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T19:00,1.6979,2.8162
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T20:00,1.6821,2.4182
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T21:00,1.6881,2.487
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T22:00,1.6845,2.6622
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-22T23:00,1.6877,2.4243
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T00:00,1.6774,2.5457
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T01:00,1.6995,2.5382
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T02:00,1.6697,2.3491
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T03:00,1.6952,2.526
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T04:00,1.6923,2.6473
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T05:00,1.6847,2.7401
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T06:00,1.6618,2.6228
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T07:00,1.6791,2.6157
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T08:00,1.7104,2.5704
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T09:00,1.6772,2.6289
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T10:00,1.7137,2.7595
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T11:00,1.6627,2.6786
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T12:00,1.699,2.8049
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T13:00,1.7093,2.7316
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T14:00,1.7332,2.6817
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T15:00,1.7219,2.8037
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T16:00,1.7119,2.5714
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T17:00,1.6895,2.5654
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T18:00,1.6752,2.6152
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T19:00,1.6824,2.7421
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T20:00,1.6888,2.6074
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T21:00,1.7098,2.6857
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T22:00,1.7049,2.6505
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-23T23:00,1.6751,2.5618
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T00:00,1.6944,2.8328
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T01:00,1.6945,2.8668
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T02:00,1.683,2.7814
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T03:00,1.6537,2.9606
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T04:00,1.6556,2.8394
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T05:00,1.6615,2.78
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T06:00,1.6624,2.7489
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T07:00,1.6704,2.7874
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T08:00,1.6931,3.0109
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T09:00,1.7011,2.6496
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T10:00,1.7042,2.7827
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T11:00,1.7224,2.8702
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T12:00,1.7273,2.8877
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T13:00,1.7004,2.9782
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T14:00,1.6858,3.1121
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T15:00,1.8091,2.6862
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T16:00,1.7045,2.8808
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T17:00,1.668,2.9843
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T18:00,1.6882,2.9821
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T19:00,1.7152,2.7378
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T20:00,1.6953,3.1121
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T21:00,1.6893,2.9489
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T22:00,1.6892,2.9638
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-24T23:00,1.7047,3.36
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T00:00,1.6893,3.0138
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T01:00,1.6972,2.6811
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T02:00,1.6862,3.0494
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T03:00,1.6828,2.7719
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T04:00,1.7128,2.6698
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T05:00,1.6838,2.8257
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T06:00,1.6682,2.7328
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T07:00,1.7128,2.9682
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T08:00,1.6713,2.9566
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T09:00,2.1665,2.8758
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T10:00,2.0602,2.7557
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T11:00,1.7224,2.9747
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T12:00,1.7218,3.1243
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T13:00,1.7676,2.7481
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T14:00,1.8123,2.6933
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T15:00,1.9713,2.8446
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T16:00,1.8729,2.8531
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T17:00,1.7157,3.0397
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T18:00,1.6949,3.0404
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T19:00,1.6792,3.2162
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T20:00,1.6929,3.0798
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T21:00,1.6747,3.0666
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T22:00,1.6841,2.9531
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-25T23:00,1.6732,2.8837
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T00:00,1.6576,2.9689
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T01:00,1.6814,3.048
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T02:00,1.6691,2.9266
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T03:00,1.6688,3.0563
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T04:00,1.6481,3.0385
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T05:00,1.671,3.1242
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T06:00,1.6981,3.231
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T07:00,1.6861,3.1738
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T08:00,1.6842,3.0182
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T09:00,1.6946,3.0492
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T10:00,1.6846,3.0568
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T11:00,1.691,2.7904
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T12:00,1.6755,2.9529
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T13:00,1.6978,3.206
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T14:00,1.7061,2.8924
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T15:00,1.7212,3.109
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T16:00,1.6982,3.1588
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T17:00,1.6987,3.1519
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T18:00,1.7914,3.1533
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T19:00,1.8707,3.0221
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T20:00,1.9903,2.9796
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T21:00,1.6934,3.1606
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T22:00,1.7139,3.163
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-26T23:00,1.6574,3.0652
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T00:00,1.6987,3.039
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T01:00,1.7024,3.0989
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T02:00,1.643,3.4689
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T03:00,1.6627,3.1169
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T04:00,1.698,3.2118
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T05:00,1.6744,3.0224
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T06:00,1.6809,3.0266
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T07:00,1.6854,2.7364
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T08:00,1.6883,2.8379
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T09:00,1.6985,3.0178
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T10:00,1.692,3.2264
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T11:00,1.6873,2.7823
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T12:00,1.6824,3.1948
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T13:00,1.6819,2.8723
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T14:00,1.6823,3.0594
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T15:00,1.7081,2.9733
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T16:00,1.6626,3.0
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T17:00,1.6729,3.0274
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T18:00,1.6624,2.9515
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T19:00,1.6538,2.9305
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T20:00,1.6458,3.1097
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T21:00,1.6874,3.0218
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T22:00,1.6757,3.0654
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-27T23:00,1.6341,3.0471
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T00:00,1.6377,3.1748
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T01:00,1.6681,3.0536
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T02:00,1.6802,3.0059
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T03:00,1.6471,2.7852
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T04:00,1.6731,3.0689
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T05:00,1.6334,2.9704
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T06:00,1.6827,3.0804
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T07:00,1.6641,3.0946
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T08:00,1.6771,3.3008
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T09:00,1.6478,3.2916
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T10:00,1.6612,3.081
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T11:00,1.6571,3.2136
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T12:00,1.6603,2.9511
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T13:00,1.6693,2.9217
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T14:00,1.659,3.0905
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T15:00,1.6866,3.1193
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T16:00,1.6619,3.099
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T17:00,1.6757,2.8957
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T18:00,1.6588,3.0797
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T19:00,1.7134,2.9442
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T20:00,1.7481,2.7501
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T21:00,1.7011,2.9476
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T22:00,1.6595,3.335
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-28T23:00,1.6564,3.3121
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T00:00,1.655,3.4423
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T01:00,1.6819,3.0946
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T02:00,1.6697,2.9737
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T03:00,1.6851,2.9359
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T04:00,1.6947,3.0371
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T05:00,1.6623,3.035
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T06:00,1.6648,2.8612
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T07:00,1.6531,3.1363
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T08:00,1.7113,2.7069
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T09:00,1.6675,2.9983
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T10:00,1.6661,2.9288
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T11:00,2.0316,3.2536
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T12:00,1.6805,3.0663
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T13:00,1.6698,2.9112
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T14:00,1.6562,3.2196
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T15:00,1.6719,2.986
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T16:00,1.6594,3.0289
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T17:00,1.6532,2.7701
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T18:00,1.6728,2.8929
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T19:00,1.6593,3.0002
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T20:00,1.6618,2.9752
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T21:00,1.6655,2.855
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T22:00,1.6835,2.9145
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-29T23:00,1.6594,3.0285
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T00:00,1.6374,3.0331
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T01:00,1.6576,2.9401
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T02:00,1.6635,3.1752
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T03:00,1.6685,2.8902
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T04:00,1.678,3.2633
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T05:00,1.6649,2.9079
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T06:00,1.6484,2.7441
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T07:00,1.6446,2.9332
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T08:00,1.6339,3.0459
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T09:00,1.6484,3.0578
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T10:00,1.6682,3.4994
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T11:00,1.6741,3.0599
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T12:00,1.6849,2.9693
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T13:00,1.8278,2.8431
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T14:00,1.7326,3.1089
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T15:00,1.6905,2.924
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T16:00,1.6959,2.785
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T17:00,1.6959,3.1173
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T18:00,1.6456,2.9175
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T19:00,1.6615,3.0256
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T20:00,1.6922,2.8688
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T21:00,1.6729,2.9622
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T22:00,1.6588,2.9773
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-11-30T23:00,1.6614,3.0191
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T00:00,1.6868,2.809
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T01:00,1.7074,3.0741
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T02:00,1.6825,2.8557
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T03:00,1.6866,3.3715
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T04:00,1.6861,3.0105
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T05:00,1.688,2.8587
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T06:00,1.6796,2.9736
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T07:00,1.7032,3.2987
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T08:00,1.6733,3.0218
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T09:00,1.6679,2.8548
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T10:00,1.6743,2.8899
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T11:00,1.6829,2.8246
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T12:00,1.6818,3.0387
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T13:00,1.6754,2.7881
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T14:00,1.6897,2.9971
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T15:00,1.6871,2.6884
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T16:00,1.6745,3.1004
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T17:00,1.6701,3.0285
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T18:00,1.6669,3.1083
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T19:00,1.678,2.9189
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T20:00,1.6831,2.9529
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T21:00,1.6723,2.8888
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T22:00,1.6743,3.0119
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-01T23:00,1.6436,2.8391
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T00:00,1.6743,2.8437
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T01:00,1.6873,2.717
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T02:00,1.6922,2.7414
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T03:00,1.6546,2.72
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T04:00,1.6949,2.8088
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T05:00,1.6904,2.8531
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T06:00,1.646,2.8279
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T07:00,1.6548,2.8337
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T08:00,1.6625,2.7105
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T09:00,1.6635,2.6345
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T10:00,1.6627,2.6225
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T11:00,1.6474,3.1684
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T12:00,1.7854,2.7345
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T13:00,1.6555,2.7531
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T14:00,1.6777,2.6279
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T15:00,1.6813,2.7329
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T16:00,1.6519,2.4583
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T17:00,1.6586,2.8
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T18:00,1.6422,2.6787
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T19:00,1.6569,2.5608
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T20:00,1.655,2.7721
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T21:00,1.6452,2.7871
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T22:00,1.6703,2.8105
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-02T23:00,1.6843,2.6754
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T00:00,1.6534,2.8022
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T01:00,1.6805,2.8206
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T02:00,1.6596,2.9883
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T03:00,1.6402,2.4388
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T04:00,1.6471,2.7679
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T05:00,1.6654,2.4996
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T06:00,1.6527,2.8786
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T07:00,1.648,2.9619
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T08:00,1.6492,2.8851
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T09:00,1.6518,2.9773
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T10:00,1.6408,2.7344
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T11:00,1.6369,2.8647
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T12:00,1.6676,2.788
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T13:00,1.6702,2.9555
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T14:00,1.6532,2.9774
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T15:00,1.6542,2.9375
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T16:00,1.6764,2.6838
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T17:00,1.6553,2.7025
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T18:00,1.6434,2.7856
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T19:00,1.6223,3.086
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T20:00,1.6434,2.6224
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T21:00,1.6065,2.8978
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T22:00,1.6589,2.693
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-03T23:00,1.6292,3.1009
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-04T00:00,1.6385,2.7902
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-04T01:00,1.67,2.7114
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-04T02:00,1.6524,2.9227
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-04T03:00,1.6468,2.5379
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-04T04:00,1.6501,2.7898
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-04T05:00,1.6584,2.7682
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-04T06:00,1.6586,2.8582
+multi-az-a,Multi-AZ DB instance,db.t3.micro,2026-12-04T07:00,1.6445,2.7556
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T08:00,1.4612,4.722
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T09:00,1.6596,6.1475
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T10:00,1.4627,5.8611
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T11:00,1.4658,6.2029
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T12:00,1.456,6.2909
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T13:00,1.4512,6.828
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T14:00,1.4598,7.7582
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T15:00,1.5264,6.5011
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T16:00,1.4715,6.5196
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T17:00,1.4589,6.5292
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T18:00,1.4756,6.3724
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T19:00,1.4573,6.3376
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T20:00,1.4616,5.9288
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T21:00,1.4815,5.495
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T22:00,1.479,5.6516
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-20T23:00,1.4862,5.6687
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T00:00,1.4972,5.3234
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T01:00,1.5004,6.1335
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T02:00,1.4679,6.7653
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T03:00,1.4754,6.0519
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T04:00,1.4856,6.4573
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T05:00,1.5077,5.9523
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T06:00,1.4788,5.9402
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T07:00,1.4597,5.7309
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T08:00,1.4841,5.9126
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T09:00,1.4839,5.4474
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T10:00,1.4853,7.1794
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T11:00,1.4847,6.2315
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T12:00,1.4833,5.9145
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T13:00,1.4747,5.6822
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T14:00,1.4819,6.0941
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T15:00,1.5162,6.8267
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T16:00,1.4686,6.5477
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T17:00,1.4972,6.1072
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T18:00,1.4607,6.2106
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T19:00,1.4571,6.759
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T20:00,1.4849,7.2777
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T21:00,1.4721,6.0589
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T22:00,1.4759,6.7716
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-21T23:00,1.5021,8.0116
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T00:00,1.4917,5.9714
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T01:00,1.4833,7.6157
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T02:00,1.5202,5.4533
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T03:00,1.4894,6.1563
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T04:00,1.4816,6.1253
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T05:00,1.4701,6.0787
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T06:00,1.4865,6.521
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T07:00,1.4869,6.4464
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T08:00,1.4895,6.0047
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T09:00,1.4892,6.075
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T10:00,1.4745,6.6381
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T11:00,1.4993,6.3005
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T12:00,1.4807,7.035
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T13:00,1.4705,6.2428
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T14:00,1.4671,6.597
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T15:00,1.5156,6.1443
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T16:00,1.4879,6.1488
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T17:00,1.4919,6.7736
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T18:00,1.4778,6.0199
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T19:00,1.4858,6.3868
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T20:00,1.486,6.1237
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T21:00,1.4797,6.0454
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T22:00,1.4859,6.5314
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-22T23:00,1.4733,6.4662
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T00:00,1.4756,6.0117
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T01:00,1.4857,5.6918
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T02:00,1.482,6.2345
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T03:00,1.496,5.5429
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T04:00,1.4818,5.875
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T05:00,1.5018,5.9668
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T06:00,1.4969,5.4937
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T07:00,1.4694,5.9002
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T08:00,1.4958,6.7867
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T09:00,1.4973,6.4245
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T10:00,1.5,6.7659
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T11:00,1.4975,6.4779
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T12:00,1.4888,6.4013
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T13:00,1.4857,6.2376
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T14:00,1.4886,5.7828
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T15:00,1.5153,5.3993
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T16:00,1.5091,5.9776
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T17:00,1.4919,5.7733
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T18:00,1.4997,5.0868
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T19:00,1.504,6.2406
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T20:00,1.4931,5.6894
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T21:00,1.493,5.5359
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T22:00,1.5071,5.6161
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-23T23:00,1.4795,7.2831
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T00:00,1.4942,5.725
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T01:00,1.5031,5.2913
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T02:00,1.4779,5.5942
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T03:00,1.4681,5.4549
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T04:00,1.4881,5.4887
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T05:00,1.5009,6.0683
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T06:00,1.487,5.4678
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T07:00,1.4844,6.6904
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T08:00,1.4948,7.2897
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T09:00,1.5039,5.6573
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T10:00,1.4982,5.723
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T11:00,1.4844,5.9497
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T12:00,1.4744,5.766
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T13:00,1.4786,6.6214
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T14:00,1.4821,6.0295
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T15:00,1.5327,5.4252
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T16:00,1.504,5.3148
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T17:00,1.4817,6.857
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T18:00,1.4849,5.9365
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T19:00,1.475,7.6752
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T20:00,1.4783,5.8947
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T21:00,1.4772,6.1324
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T22:00,1.4916,7.4481
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-24T23:00,1.4816,6.3649
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T00:00,1.4759,5.3283
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T01:00,1.4983,5.4628
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T02:00,1.5034,5.5065
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T03:00,1.4982,5.3228
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T04:00,1.4968,5.767
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T05:00,1.4925,6.2002
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T06:00,1.49,6.6459
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T07:00,1.485,5.6551
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T08:00,1.4583,6.2014
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T09:00,1.4894,5.436
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T10:00,1.508,5.6234
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T11:00,1.4833,6.0205
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T12:00,1.4769,7.8612
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T13:00,1.4578,5.8892
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T14:00,1.4551,5.6804
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T15:00,1.5301,5.4926
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T16:00,1.4809,6.0667
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T17:00,1.469,5.6197
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T18:00,1.4836,5.2922
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T19:00,1.4842,5.4133
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T20:00,1.4883,5.5754
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T21:00,1.5011,5.5336
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T22:00,1.4858,6.1673
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-25T23:00,1.465,5.6815
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T00:00,1.491,6.2151
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T01:00,1.5108,5.605
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T02:00,1.4728,5.9138
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T03:00,1.4919,5.2568
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T04:00,1.4784,6.2377
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T05:00,1.477,6.2772
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T06:00,1.4839,5.6523
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T07:00,1.4878,5.6369
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T08:00,1.5117,5.7195
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T09:00,1.4838,5.9199
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T10:00,1.4863,5.7361
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T11:00,1.4936,6.7157
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T12:00,1.4903,5.4122
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T13:00,1.4839,6.1794
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T14:00,1.4661,6.8252
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T15:00,1.509,5.6841
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T16:00,1.4667,5.5213
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T17:00,1.4961,5.9704
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T18:00,1.4667,6.1191
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T19:00,1.49,6.3229
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T20:00,1.4849,7.6769
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T21:00,1.4863,5.4447
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T22:00,1.4942,5.5409
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-26T23:00,1.4936,6.1091
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T00:00,1.4995,5.8174
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T01:00,1.4925,6.1975
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T02:00,1.5013,6.0868
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T03:00,1.4757,5.9871
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T04:00,1.5111,5.4969
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T05:00,1.4803,8.0222
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T06:00,1.4806,6.1375
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T07:00,1.4827,5.421
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T08:00,1.4861,5.9415
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T09:00,1.4686,6.8503
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T10:00,1.4903,6.407
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T11:00,1.4734,6.2628
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T12:00,1.4617,5.5295
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T13:00,1.4717,5.6088
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T14:00,1.4884,5.2242
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T15:00,1.5145,5.9494
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T16:00,1.4569,6.5851
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T17:00,1.4759,6.1554
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T18:00,1.4672,5.9751
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T19:00,1.4602,6.0094
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T20:00,1.4659,5.7445
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T21:00,1.4747,5.4842
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T22:00,1.4763,5.7877
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-27T23:00,1.4576,5.8822
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T00:00,1.4445,6.1648
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T01:00,1.481,5.6617
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T02:00,1.4736,6.3789
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T03:00,1.4655,5.6501
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T04:00,1.4799,5.5449
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T05:00,1.4745,6.8496
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T06:00,1.4888,5.4586
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T07:00,1.4807,5.7501
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T08:00,1.492,6.1393
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T09:00,1.4635,5.9631
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T10:00,1.4979,9.6283
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T11:00,1.4841,6.7396
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T12:00,1.4718,5.5191
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T13:00,1.4722,6.9234
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T14:00,1.4918,6.1808
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T15:00,1.5153,6.0793
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T16:00,1.4869,6.0191
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T17:00,1.4803,5.8785
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T18:00,1.4595,4.8606
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T19:00,1.4903,5.3253
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T20:00,1.4689,5.0722
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T21:00,1.4711,6.4287
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T22:00,1.4578,5.4099
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-28T23:00,1.4771,5.9307
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T00:00,1.4803,4.7579
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T01:00,1.4589,4.8993
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T02:00,1.4513,4.6587
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T03:00,1.4625,4.6692
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T04:00,1.4606,5.0159
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T05:00,1.4665,5.958
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T06:00,1.4695,4.29
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T07:00,1.4756,5.4723
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T08:00,1.4681,5.3949
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T09:00,1.4831,4.8012
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T10:00,1.4705,4.9864
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T11:00,1.4729,4.5303
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T12:00,1.4744,4.6253
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T13:00,1.4663,4.9244
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T14:00,1.4676,5.5733
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T15:00,1.5158,4.5556
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T16:00,1.4778,4.8149
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T17:00,1.4722,4.9409
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T18:00,1.4953,4.657
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T19:00,1.4814,4.6374
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T20:00,1.4674,5.1044
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T21:00,1.4511,4.5774
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T22:00,1.4608,4.9237
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-29T23:00,1.4613,6.315
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T00:00,1.4677,4.9583
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T01:00,1.4605,5.1994
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T02:00,1.4681,5.0278
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T03:00,1.4734,4.5744
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T04:00,1.4748,5.2973
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T05:00,1.4528,4.9213
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T06:00,1.4344,4.959
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T07:00,1.4463,4.954
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T08:00,1.4406,4.6746
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T09:00,1.4574,4.7891
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T10:00,1.4334,5.0738
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T11:00,1.4611,5.4585
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T12:00,1.4304,5.4937
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T13:00,1.4314,5.5708
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T14:00,1.4186,6.3959
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T15:00,1.4901,5.3148
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T16:00,1.4456,4.9244
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T17:00,1.5376,6.5087
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T18:00,1.4481,5.3401
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T19:00,1.4313,4.7853
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T20:00,1.4348,5.0713
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T21:00,1.4346,5.0419
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T22:00,1.4163,5.2223
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-11-30T23:00,1.4682,5.0803
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T00:00,1.5371,5.2642
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T01:00,1.4693,5.2739
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T02:00,1.4759,4.8728
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T03:00,1.4484,4.2011
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T04:00,1.4478,5.1727
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T05:00,1.4532,5.1478
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T06:00,1.4452,4.6157
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T07:00,1.4517,5.3229
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T08:00,1.4441,4.9832
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T09:00,1.4416,5.1702
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T10:00,1.4461,4.5363
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T11:00,1.4447,5.0805
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T12:00,1.4408,4.4147
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T13:00,1.4414,4.9614
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T14:00,1.4138,5.3305
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T15:00,1.5533,4.7181
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T16:00,1.4461,4.9944
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T17:00,1.4376,5.4949
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T18:00,1.4427,5.7079
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T19:00,1.4463,5.2949
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T20:00,1.4808,5.0664
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T21:00,1.5191,4.4055
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T22:00,1.454,5.5289
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-01T23:00,1.4429,5.1923
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T00:00,1.4403,4.8176
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T01:00,1.4563,4.7933
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T02:00,1.4595,5.0609
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T03:00,1.4523,4.7185
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T04:00,1.4467,4.2833
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T05:00,1.4363,5.7565
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T06:00,1.4383,5.1424
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T07:00,1.4333,5.5784
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T08:00,1.4319,5.2984
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T09:00,1.4363,5.2417
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T10:00,1.4458,5.889
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T11:00,1.4502,5.5097
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T12:00,1.4439,5.4204
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T13:00,1.4511,5.299
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T14:00,1.4451,5.1182
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T15:00,1.4794,5.0548
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T16:00,1.4585,4.9359
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T17:00,1.4513,5.0531
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T18:00,1.4863,4.6976
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T19:00,1.461,5.5076
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T20:00,1.4513,5.5784
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T21:00,1.4579,5.4024
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T22:00,1.4413,5.5572
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-02T23:00,1.4629,5.5029
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T00:00,1.4625,5.5883
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T01:00,1.4656,6.2205
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T02:00,1.443,6.6803
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T03:00,1.4722,5.4812
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T04:00,1.4586,4.613
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T05:00,1.4626,5.2322
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T06:00,1.4625,4.6724
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T07:00,1.4439,5.5093
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T08:00,1.4659,5.483
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T09:00,1.4461,5.5944
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T10:00,1.436,6.5317
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T11:00,1.45,6.651
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T12:00,1.4811,5.2998
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T13:00,1.4427,6.6254
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T14:00,1.4778,7.7786
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T15:00,1.4937,6.4424
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T16:00,1.4808,5.472
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T17:00,1.4637,6.5413
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T18:00,1.4636,5.8303
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T19:00,1.4883,6.1532
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T20:00,1.4669,5.8979
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T21:00,1.4859,5.8363
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T22:00,1.4889,6.4105
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-03T23:00,1.4796,6.2815
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-04T00:00,1.4631,5.7916
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-04T01:00,1.473,6.0481
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-04T02:00,1.4528,6.9224
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-04T03:00,1.4699,5.8526
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-04T04:00,1.46,6.1519
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-04T05:00,1.4773,6.0217
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-04T06:00,1.4783,7.4517
+multi-az-b,Multi-AZ DB instance,db.t3.micro,2026-12-04T07:00,1.4818,5.3701

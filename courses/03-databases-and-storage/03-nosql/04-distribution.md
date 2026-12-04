@@ -13,7 +13,10 @@
 > waiting costs per write, how often a replica returns stale data, what a failover loses, and what a network partition
 > does; then it computes what partitioning moves when a node is added, how badly §3's graph splits, and what a query
 > that asks many shards waits for. The scripts are in `diagrams/04-dist-data/`.
-> **Status:** 🔵 PREPARED 2026-12-01 — body written, awaiting your read and the Q&A.
+> **Status:** ✅ finalized 2026-12-04 (body prepared 2026-12-01). Your question, what the multi-zone settings of a
+> production database actually are, is answered in §11: Amazon RDS's four deployment options mapped onto §2's settings
+> (Table 12), and three production instances showing what the synchronous standby costs per disk write (Figure 5,
+> Table 13). The body is unchanged.
 > **Prerequisites:** **Ch2 §1** (durability, the write-ahead log (WAL), `fsync`, acknowledged commits), **Ch2 §4** (idempotency keys),
 > **Ch3 §1** (DynamoDB's partitions and replicas, hot partitions) and **Ch3 §3** (the follow graph and k-hop reach).
 
@@ -912,6 +915,124 @@ would `max_slot_wal_keep_size = '1GB'` change, and what does it cost the replica
 scheme? Then add a hot key that receives 10% of all requests: which scheme helps?
 
 When you are done: `docker rm -f pg-a pg-b m1 m2 m3 && docker network rm distnet`.
+
+---
+
+## 11. Applied — captured from our session Q&A
+
+*(The session, 2026-12-04. One question: production databases at work run "in several availability zones"; what
+exactly are their settings? Reading the live configuration answered it, and found a surprise: of two products built
+from the same template, only one database had a standby in another zone. The other was a single instance in one
+zone, and the database subnet group listing two zones had made it look like two. The answer below uses Amazon's
+documentation for the guarantees and three production instances' CloudWatch metrics for the cost. Product names,
+accounts and network details are left out because this repository is public. Data:
+`diagrams/04-dist-data/rds-write-latency.csv`.)*
+
+### 11a. Four managed shapes, in §2's terms
+
+Amazon RDS (Relational Database Service) for PostgreSQL offers four deployment options, named by how many availability
+zones (AZs) they span. Each is one of §2's settings, chosen for you and given a product name:
+
+**Table 12** — Amazon RDS for PostgreSQL deployment options in §2's terms (AWS documentation, read 2026-12-04).
+
+| Option | Copies, zones | How a commit is replicated | Can the copies serve reads? | Failover | A failover loses |
+|---|---|---|---|---|---|
+| **Single-AZ** instance | 1, one zone | not replicated; backups only | — | none: AWS restarts or replaces the instance, or you restore from a backup | everything since the last restorable point, if you must restore |
+| **Multi-AZ DB instance** | 2, two zones | **synchronous, at the block level**: each write to the primary's EBS (Elastic Block Store) volume is mirrored to the standby's volume before it completes. PostgreSQL itself has no replica and does not know | **no**, the standby is hidden | automatic, "typically 60–120 seconds"; the DNS name moves to the standby, and clients must reconnect | nothing committed (Table 4, synchronous rows) |
+| **Multi-AZ DB cluster** | 3, three zones | PostgreSQL's own replication, **semi-synchronous**: a commit waits for at least one of the two readers, which is §2's `ANY 1` | **yes**, through a reader endpoint, with Table 3's staleness | automatic, "typically under 35 seconds" | nothing committed |
+| **Read replica** | 1 extra per replica; any zone or another region | **asynchronous** | yes, stale by design | **manual**: you promote it, and it reboots | the replication lag (Table 4, asynchronous rows) |
+
+**Aurora**, Amazon's own PostgreSQL-compatible engine, is a fifth design. Its storage layer keeps six copies across
+three zones, so the storage is replicated whether or not you add instances, and up to 15 read replicas read that same
+storage instead of keeping their own copy. AWS gives its failover as "typically restored in less than 60
+seconds, and often less than 30 seconds".
+
+The Multi-AZ DB instance is the shape most teams mean by "Multi-AZ". Two details follow from the block-level design.
+The standby is not a PostgreSQL replica, so it cannot answer queries, and `pg_stat_replication` on the primary shows
+nothing. And because the copying happens below the database, it covers everything the database writes: the WAL, the
+data files, and the temporary files of a large sort.
+
+### 11b. The price of waiting, in production
+
+§2 measured a synchronous commit at one extra round trip, about 2.8 ms at 2 ms between zones (Figure 2). The block-level
+mirror should show the same cost at the disk. CloudWatch's `WriteLatency` metric reports the average time of one disk
+write, and three production instances in one account and region, all on the same gp3 (general-purpose solid-state drive, third
+generation) storage at 3,000 IOPS (input/output operations per second), give a direct comparison:
+
+![A strip plot on a log scale of hourly average disk write latency for three production PostgreSQL instances, over hours with 1 to 3 write operations per second. Single-AZ db.t4g.micro: points between about 0.4 and 0.9 ms, median 0.56 ms over 326 hours. Multi-AZ instance A, db.t3.micro: points between about 2.4 and 3.4 ms, median 2.88 ms over 336 hours. Multi-AZ instance B, db.t3.micro: points between about 4.2 and 9.6 ms, median 5.73 ms over 336 hours.](diagrams/04-dist-fig5.svg)
+
+**Figure 5** — average latency of one disk write per hour, for hours with 1 to 3 writes per second, 2026-11-20 to
+2026-12-04 (`rds-write-latency.csv`).
+
+**Table 13** — the same hours as Figure 5.
+
+| Instance | Deployment | Hours | Median write latency | 90th percentile |
+|---|---|---|---|---|
+| single-az | Single-AZ, db.t4g.micro | 326 | 0.56 ms | 0.67 ms |
+| multi-az-a | Multi-AZ DB instance, db.t3.micro | 336 | 2.88 ms | 3.15 ms |
+| multi-az-b | Multi-AZ DB instance, db.t3.micro | 336 | 5.73 ms | 6.68 ms |
+
+**A Multi-AZ instance's disk writes took 5 to 10 times as long.** The two groups do not overlap at all. The gap, 2.3
+to 5 ms, is a round trip to another zone plus a write on the standby's volume, which is what the documentation means by
+"increased write and commit latency compared to a Single-AZ deployment". Every commit flushes the WAL, which is at least
+one disk write, so a commit pays it too.
+
+Read the numbers for their size, not their decimals. This is an observation, not an experiment: the instance classes
+differ (Graviton t4g against Intel t3), the workloads differ, and an hourly average hides the spread within the hour.
+The two Multi-AZ instances differ from each other by a factor of two, which no setting explains; their zone pairs and
+write sizes differ. What survives every caveat is the sign and the order of magnitude, and they match §2.
+
+For most web applications this cost is invisible. A request that commits once pays a few milliseconds; a batch job
+that commits 10,000 rows one at a time pays 20 to 50 seconds more. Batching commits (Ch2 §1) matters more on a
+Multi-AZ instance than on a single one.
+
+### 11c. How to read what you actually have
+
+The setting that matters is on the instance, not on its network. A DB subnet group must list subnets in at least two
+zones even for a Single-AZ instance, so "the database is in two zones' subnets" says nothing about copies. Ask the
+instance:
+
+```bash
+aws rds describe-db-instances --query 'DBInstances[].{id:DBInstanceIdentifier,
+  multiAZ:MultiAZ, zone:AvailabilityZone, standbyZone:SecondaryAvailabilityZone,
+  replicas:ReadReplicaDBInstanceIdentifiers, backupDays:BackupRetentionPeriod}'
+aws rds describe-db-clusters --query 'DBClusters[].{id:DBClusterIdentifier,
+  engine:Engine, members:DBClusterMembers[].DBInstanceIdentifier}'
+```
+
+`MultiAZ: true` with a `SecondaryAvailabilityZone` is a Multi-AZ DB instance. `MultiAZ: false` with no replicas is
+one copy. A Multi-AZ DB cluster or an Aurora cluster appears in the second command. If the database is defined in
+infrastructure code (CDK, the AWS Cloud Development Kit, or Terraform), the same answer is one flag, `multi_az`, in
+the file per environment, and it is worth reading in the code review that copies a template from one product to
+another, because a template copied with one value changed looks identical at a glance.
+
+### 11d. Switching it on
+
+Changing a Single-AZ instance to Multi-AZ needs no downtime. AWS takes a snapshot of the instance's EBS volumes,
+builds the standby's volumes from it, and turns on the block-level mirror; the instance shows `modifying`, then
+`available` again while the new volumes finish loading in the background. Writes slow down while that happens, and
+AWS's own advice for a busy production database is to avoid the in-place change: create a read replica, make the
+replica Multi-AZ, then promote it. For a small database with idle hours, the in-place change in a quiet hour is the
+usual choice.
+
+The bill roughly doubles for the instance and its storage, and AWS notes that write I/O "will double", because every
+write now happens on two volumes. Against that, the recovery point objective (RPO, how much recent data a failure may
+lose) for a machine or zone failure goes from minutes to zero, and the recovery time objective (RTO, how long the
+database may be down) from "until someone restores it" to one or two minutes, unattended.
+
+### 11e. What Multi-AZ does not protect against
+
+- **Your own mistakes.** A `DROP TABLE` or a bad migration is mirrored to the standby within the same write.
+  Point-in-time recovery from backups is the protection, and it is separate: check the retention period, and restore
+  one to a scratch instance once to know it works.
+- **The region.** Both zones are in one region, within about 100 km of each other. Surviving a regional outage needs
+  a cross-region read replica or snapshots copied to another region (§7, Table 11's "several continents" row).
+- **Dropped connections.** A failover breaks every open connection. The application must reconnect, and a commit that
+  was in flight is in doubt (§2, Table 4's right-hand column), so the retry needs Ch2 §4's idempotency key. A client
+  that caches DNS answers for longer than the record's lifetime keeps connecting to the old primary; AWS's guidance is
+  a cache time of no more than 60 seconds, which matters mainly for Java applications.
+- **A slow primary.** The standby is a spare, not extra capacity. Reads that overload the primary need read replicas or
+  a Multi-AZ DB cluster's readers, with §2's staleness rules.
 
 ---
 

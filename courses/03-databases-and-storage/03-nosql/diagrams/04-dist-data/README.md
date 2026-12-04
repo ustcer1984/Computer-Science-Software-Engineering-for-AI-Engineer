@@ -30,3 +30,8 @@ Files:
   the slowest of $n$.
 
 Figures 2 and 4 are drawn by `../04-dist-figures.py`.
+- `rds-write-latency.csv` — §11 Figure 5 and Table 13. Not a laptop measurement: hourly CloudWatch `WriteLatency`
+  (average seconds per disk write, stored here in ms) and `WriteIOPS` for three production Amazon RDS for PostgreSQL
+  17 instances in one account and region, all gp3 at 3,000 IOPS, 2026-11-20 to 2026-12-04 (UTC hours). Instance names
+  are replaced by `single-az`, `multi-az-a`, `multi-az-b`. The section uses hours with 1 to 3 write IOPS so the three
+  are compared at the same load. An observation, not a controlled experiment: instance classes and workloads differ.

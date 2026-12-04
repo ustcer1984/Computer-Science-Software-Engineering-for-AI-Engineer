@@ -7,6 +7,8 @@ laptop, 2026-12-01, with tc netem adding one-way delay between database containe
 
 04-dist-fig2.svg (pg-commit.csv, mongo-latency.csv): what waiting for a replica costs per write, by round-trip time.
 04-dist-fig3.svg (scatter.csv): scatter-gather — p50 and p99 of a query that waits for the slowest of n shards.
+04-dist-fig5.svg (rds-write-latency.csv): §11 — hourly write latency of three production Amazon RDS for PostgreSQL
+    instances, one Single-AZ and two Multi-AZ, CloudWatch 2026-11-20 to 2026-12-04.
 
 Run:  python 04-dist-figures.py
 """
@@ -88,4 +90,24 @@ ax.set_ylabel("latency, ms")
 ax.set_ylim(0, None)
 ax.legend(frameon=False, loc="upper left")
 save(fig, "04-dist-fig3.svg")
-print("wrote 04-dist-fig2.svg, 04-dist-fig3.svg")
+
+# Figure 5 (§11): per-disk-write latency in production, Single-AZ against Multi-AZ, hours with 1-3 write IOPS
+import statistics
+rl = [r for r in rows("rds-write-latency.csv") if 1 <= float(r["write_iops"]) < 3 and float(r["write_latency_ms"]) > 0]
+groups = [("single-az", "Single-AZ\n(db.t4g.micro)", GREEN), ("multi-az-a", "Multi-AZ instance A\n(db.t3.micro)", BLUE),
+          ("multi-az-b", "Multi-AZ instance B\n(db.t3.micro)", ORANGE)]
+fig, ax = plt.subplots(figsize=(7.5, 3.6))
+for i, (key, label, colour) in enumerate(groups):
+    v = [float(r["write_latency_ms"]) for r in rl if r["instance"] == key]
+    jitter = [i + ((j * 37) % 100 - 50) / 260 for j in range(len(v))]
+    ax.scatter(v, jitter, s=7, color=colour, alpha=0.45, linewidths=0)
+    m = statistics.median(v)
+    ax.plot([m, m], [i - 0.3, i + 0.3], color=INK, lw=1.6)
+    ax.text(m * 1.06, i + 0.33, f"median {m:.2f} ms (n={len(v)} h)", fontsize=8.5, color=INK, va="bottom")
+ax.set_yticks(range(len(groups)))
+ax.set_yticklabels([g[1] for g in groups])
+ax.set_ylim(len(groups) - 0.4, -0.6)
+ax.set_xscale("log")
+ax.set_xlabel("average latency of one disk write in the hour, ms (log) — CloudWatch WriteLatency")
+save(fig, "04-dist-fig5.svg")
+print("wrote 04-dist-fig2.svg, 04-dist-fig3.svg, 04-dist-fig5.svg")
