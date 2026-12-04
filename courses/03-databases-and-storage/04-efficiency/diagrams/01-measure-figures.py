@@ -27,13 +27,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "01-measure-data")
 INK, GREY, LIGHT = "#1b2430", "#64748b", "#cbd5e1"
 GREEN, BLUE, ORANGE, RED, PURPLE, TEAL = "#047857", "#1d4ed8", "#c2410c", "#b91c1c", "#7c3aed", "#0f766e"
-plt.rcParams.update({"font.size": 10.5, "axes.edgecolor": GREY, "axes.labelcolor": INK, "xtick.color": INK,
+plt.rcParams.update({"font.size": 14, "axes.titlesize": 14, "axes.labelsize": 14, "xtick.labelsize": 13,
+                     "ytick.labelsize": 13, "legend.fontsize": 13, "axes.edgecolor": GREY, "axes.labelcolor": INK, "xtick.color": INK,
                      "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False,
                      "svg.fonttype": "path"})
 
 
-def save(fig, name):
-    fig.tight_layout()
+def save(fig, name, tight=True):
+    if tight:
+        fig.tight_layout()
     fig.savefig(os.path.join(HERE, name), format="svg", bbox_inches="tight")
     plt.close(fig)
 
@@ -55,23 +57,23 @@ STMT_COLOR = {
 
 # Figure 2: ranking the baseline statements by total time, mean time and calls
 st = [r for r in rows("statements.csv") if r["run"] == "baseline"]
-fig, ax = plt.subplots(1, 3, figsize=(14, 3.9), sharey=True)
+fig, ax = plt.subplots(3, 1, figsize=(10.5, 10), sharey=True)
 srt = sorted(st, key=lambda r: float(r["total_ms"]))          # one row order for all three panels: by total time
 for a, (key, title, fmt, scale) in zip(ax, [
-        ("total_ms", "(a) total execution time, s  — what it cost the server", "{:,.1f} s", 1e-3),
-        ("mean_ms", "(b) mean time per call, ms (log)  — what feels slow", "{:,.4g} ms", 1),
-        ("calls", "(c) calls (log)  — what runs most often", "{:,.0f}", 1)]):
+        ("total_ms", "(a) total execution time, s — what it cost the server", "{:,.1f} s", 1e-3),
+        ("mean_ms", "(b) mean time per call, ms, log scale — what feels slow", "{:,.4g} ms", 1),
+        ("calls", "(c) calls, log scale — what runs most often", "{:,.0f}", 1)]):
     ys = [float(r[key]) * scale for r in srt]
     rank = {v: i + 1 for i, v in enumerate(sorted(ys, reverse=True))}
     a.barh(range(len(srt)), ys, color=[STMT_COLOR[r["statement"]] for r in srt])
     a.set_yticks(range(len(srt)))
-    a.set_yticklabels([r["statement"] for r in srt], fontsize=9)
-    a.set_title(title, loc="left", fontsize=9.5, color=INK)
+    a.set_yticklabels([r["statement"] for r in srt])
+    a.set_title(title, loc="left", color=INK)
     if key != "total_ms":
         a.set_xscale("log")
     for i, y in enumerate(ys):
         a.text(y * (1.12 if key != "total_ms" else 1) + (0.4 if key == "total_ms" else 0), i,
-               f"{fmt.format(y)}   #{rank[y]}", va="center", fontsize=8.5, color=INK)
+               f"{fmt.format(y)}   #{rank[y]}", va="center", color=INK)
     a.set_xlim(right=(max(ys) * (60 if key != "total_ms" else 1.35)))
 ax[0].set_xlabel("seconds of execution, 100,000 requests")
 ax[1].set_xlabel("ms per call")
@@ -86,7 +88,7 @@ req = rows("requests.csv.gz")
 client = defaultdict(float)
 for r in req:
     client[(r["run"], r["endpoint"])] += float(r["latency_us"]) / 1e6
-fig, ax = plt.subplots(1, 2, figsize=(13, 4.6), sharey=True)
+fig, ax = plt.subplots(2, 1, figsize=(10.5, 9), sharey=True)
 order = list(STMT_COLOR)
 for j, run in enumerate(runs):
     left = 0
@@ -96,7 +98,7 @@ for j, run in enumerate(runs):
             ax[0].barh(j, v, left=left, color=STMT_COLOR[s], label=s if j == 0 or s.endswith("batch") else None,
                        edgecolor="white", linewidth=0.5)
             left += v
-    ax[0].text(left + 0.6, j, f"{left:.1f} s", va="center", fontsize=9, color=INK)
+    ax[0].text(left + 0.6, j, f"{left:.1f} s", va="center", color=INK)
 EP_COLOR = {"product_sales": RED, "report": PURPLE, "summary": ORANGE, "history": BLUE, "profile": GREY}
 EP_LABEL = {"product_sales": "product sales", "report": "report", "summary": "summary",
             "history": "history (orders + items)", "profile": "profile"}
@@ -107,20 +109,20 @@ for j, run in enumerate(runs):
         ax[1].barh(j, v, left=left, color=EP_COLOR[e], label=EP_LABEL[e] if j == 0 else None, edgecolor="white",
                    linewidth=0.5)
         if e == "history":
-            ax[1].text(left + v / 2, j, f"{v:.1f} s", va="center", ha="center", fontsize=8.5, color="white")
+            ax[1].text(left + v / 2, j, f"{v:.1f} s", va="center", ha="center", color="white")
         left += v
-    ax[1].text(left + 0.8, j, f"{left:.1f} s", va="center", fontsize=9, color=INK)
+    ax[1].text(left + 0.8, j, f"{left:.1f} s", va="center", color=INK)
 ax[0].set_yticks(range(3))
 ax[0].set_yticklabels([run_label[r] for r in runs])
 ax[0].invert_yaxis()
-ax[0].set_title("(a) server: execution time by statement (pg_stat_statements)", loc="left", fontsize=9.5)
-ax[1].set_title("(b) client: wall-clock time by endpoint, summed over requests", loc="left", fontsize=9.5)
+ax[0].set_title("(a) server: execution time by statement (pg_stat_statements)", loc="left")
+ax[1].set_title("(b) client: wall-clock time by endpoint, summed over requests", loc="left")
 ax[0].set_xlabel("seconds")
 ax[1].set_xlabel("seconds")
 ax[0].set_xlim(0, 55)
 ax[1].set_xlim(0, 85)
-ax[0].legend(frameon=False, fontsize=7.8, loc="lower right")
-ax[1].legend(frameon=False, fontsize=7.8, loc="lower right")
+ax[0].legend(frameon=False, loc="lower right")
+ax[1].legend(frameon=False, loc="lower right")
 save(fig, "01-measure-fig3.svg")
 
 # Figure 4: N+1 against round-trip time
@@ -130,27 +132,27 @@ strategies = [("lazy", "lazy loading (ORM default): 11 statements", RED),
               ("joined", "joinedload: 1 statement", BLUE),
               ("raw join", "hand-written JOIN: 1 statement", GREEN)]
 rtts = sorted({float(r["rtt_ms"]) for r in n1})
-fig, ax = plt.subplots(figsize=(8.6, 4.8))
+fig, ax = plt.subplots(figsize=(10.5, 6))
 for key, label, color in strategies:
     med = [np.median([float(r["latency_ms"]) for r in n1 if r["strategy"] == key and float(r["rtt_ms"]) == t])
            for t in rtts]
     slope = np.polyfit(rtts, med, 1)[0]
     ax.plot(rtts, med, "o-", color=color, label=f"{label}  — slope {slope:.1f} round trips")
     dy = {"joined": 1.6, "raw join": -1.6}.get(key, 0)
-    ax.text(rtts[-1] + 0.12, med[-1] + dy, f"{med[-1]:.0f} ms", va="center", fontsize=9, color=color)
+    ax.text(rtts[-1] + 0.12, med[-1] + dy, f"{med[-1]:.0f} ms", va="center", color=color)
 ax.set_xlabel("added round-trip time between client and database, ms  (0 = localhost)")
 ax.set_ylabel("p50 time for one request, ms")
 ax.set_xticks(rtts)
 ax.set_xlim(-0.2, 5.8)
 ax.axvspan(0.5, 2, color=LIGHT, alpha=0.35, lw=0)
-ax.text(1.25, 48, "same cloud region", ha="center", fontsize=8.5, color=GREY)
-ax.legend(frameon=False, fontsize=8.5, loc="upper left")
+ax.text(1.25, 48, "same cloud region", ha="center", color=GREY)
+ax.legend(frameon=False, loc="upper left")
 save(fig, "01-measure-fig4.svg")
 
 # Figure 5: summary endpoint latency distribution
 lat = np.array([float(r["latency_us"]) / 1e3 for r in req if r["run"] == "index" and r["endpoint"] == "summary"])
 power = np.array([r["power_user"] == "1" for r in req if r["run"] == "index" and r["endpoint"] == "summary"])
-fig, ax = plt.subplots(figsize=(9, 4.4))
+fig, ax = plt.subplots(figsize=(10.5, 5.4))
 bins = np.logspace(np.log10(0.05), np.log10(30), 70)
 ax.hist([lat[~power], lat[power]], bins=bins, stacked=True, color=[BLUE, ORANGE],
         label=[f"ordinary users ({(~power).sum():,} requests)", f"power users ({power.sum():,} requests, 2 %)"])
@@ -160,15 +162,15 @@ marks = [("p50", np.percentile(lat, 50), GREEN), ("mean", lat.mean(), INK), ("p9
          ("p99.9", np.percentile(lat, 99.9), PURPLE)]
 for i, (name, v, color) in enumerate(marks):
     ax.axvline(v, color=color, lw=1.4, ls="--")
-    ax.text(v * 1.06, 6000 / (2.2 ** i), f"{name} {v:.2f} ms", color=color, fontsize=9)
+    ax.text(v * 1.06, 6000 / (2.2 ** i), f"{name} {v:.2f} ms", color=color)
 ax.set_xlabel("client-side latency of one summary request, ms (log)")
 ax.set_ylabel("requests (log)")
-ax.legend(frameon=False, fontsize=8.5, loc="center", bbox_to_anchor=(0.6, 0.45))
+ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
 save(fig, "01-measure-fig5.svg")
 
 # Figure 6: EXPLAIN in three cache states
 ec = rows("explain-cache.csv")
-fig, ax = plt.subplots(1, 2, figsize=(12, 3.9))
+fig, ax = plt.subplots(2, 1, figsize=(10.5, 8.5))
 for a, (q, title) in zip(ax, [("summary", "(a) summary for one power user: 20,000 rows on 7,312 scattered pages"),
                               ("scan", "(b) sum over all of order_items: sequential scan of 41,148 pages")]):
     states = ["warm", "os-warm", "cold"]
@@ -180,15 +182,15 @@ for a, (q, title) in zip(ax, [("summary", "(a) summary for one power user: 20,00
         rd = int(np.median([int(r["shared_read_blocks"]) for r in rr]))
         a.barh(j, io, color=RED, label="I/O read time (track_io_timing)" if j == 0 else None)
         a.barh(j, tot - io, left=io, color=BLUE, label="everything else" if j == 0 else None)
-        a.text(tot * 1.02, j, f"{tot:.0f} ms   hit={hit:,} read={rd:,}", va="center", fontsize=8.5, color=INK)
+        a.text(tot * 1.02, j, f"{tot:.0f} ms   hit={hit:,} read={rd:,}", va="center", color=INK)
     a.set_yticks(range(3))
     a.set_yticklabels(["warm: in shared\nbuffers", "os-warm: restarted,\nin OS page cache",
-                       "cold: restarted,\npage cache dropped"], fontsize=8.5)
+                       "cold: restarted,\npage cache dropped"])
     a.invert_yaxis()
-    a.set_title(title, loc="left", fontsize=9.5)
+    a.set_title(title, loc="left")
     a.set_xlabel("execution time, ms (median of 5)")
     a.set_xlim(0, max(float(r["execution_ms"]) for r in ec if r["query"] == q) * 1.75)
-ax[0].legend(frameon=False, fontsize=8.5, loc="upper right")
+ax[0].legend(frameon=False, loc="upper right")
 save(fig, "01-measure-fig6.svg")
 
 # Figure 7: wait-event profiles
@@ -200,7 +202,8 @@ cats = [("Lock:transactionid", "Lock: transactionid (waiting for another transac
         ("IO:WalSync", "IO: WalSync (flushing the WAL to disk)", "#fdba74"),
         ("CPU (no wait event)", "no wait event (running on the CPU)", BLUE),
         ("Client:ClientRead", "Client: ClientRead (waiting for the client)", GREY)]
-fig, ax = plt.subplots(figsize=(11, 3.6))
+fig, ax = plt.subplots(figsize=(10.5, 4.2))
+fig.subplots_adjust(left=0.26, right=0.78, top=0.97, bottom=0.2)
 for j, s in enumerate(scen):
     rr = {r["wait"]: float(r["share_pct"]) for r in ws if r["scenario"] == s}
     rate = int(next(r["statements_per_s"] for r in ws if r["scenario"] == s))
@@ -210,14 +213,14 @@ for j, s in enumerate(scen):
         ax.barh(j, v, left=left, color=color, label=label if j == 0 else None, edgecolor="white", linewidth=0.5)
         left += v
     ax.barh(j, 100 - left, left=left, color=LIGHT, label="other" if j == 0 else None)
-    ax.text(101.5, j, f"{rate:,} statements/s", va="center", fontsize=9, color=INK)
+    ax.text(101.5, j, f"{rate:,} statements/s", va="center", color=INK)
 ax.set_yticks(range(len(scen)))
 ax.set_yticklabels(["hot row: 16 sessions\nupdate row 1",
                     "spread: random rows,\nsynchronous_commit = on", "spread: random rows,\nsynchronous_commit = off",
-                    "reads: one user\nby primary key"], fontsize=8.5)
+                    "reads: one user\nby primary key"])
 ax.invert_yaxis()
 ax.set_xlim(0, 100)
 ax.set_xlabel("share of sampled active-session time, %  (pg_stat_activity every 10 ms)")
-ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.25), ncol=2)
-save(fig, "01-measure-fig7.svg")
+ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(-0.36, -0.22), ncol=1)
+save(fig, "01-measure-fig7.svg", tight=False)
 print("done")

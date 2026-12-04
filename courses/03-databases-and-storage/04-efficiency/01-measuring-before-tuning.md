@@ -103,15 +103,15 @@ No single instrument sees the whole request. Figure 1 shows where each one sits.
 <summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
-flowchart LR
+flowchart TB
     H["request handler"] --> D["driver or ORM"]
     D -- "one network round trip<br/>per statement" --> PP["parse and plan"]
     PP --> EX["execute:<br/>CPU, buffer reads"]
     EX --> WT["wait: row lock, WAL flush,<br/>disk read, client"]
     I1["client-side timing, tracing:<br/>sees the whole request,<br/>cannot say which part is slow"] -.-> H
     I3["EXPLAIN ANALYZE, auto_explain:<br/>one execution, per operator"] -.-> PP
-    I2["pg_stat_statements:<br/>sums execution per query shape,<br/>blind to the network"] -.-> EX
-    I4["pg_stat_activity wait events:<br/>sampled, what it waits for now"] -.-> WT
+    I2["pg_stat_statements:<br/>totals per query shape,<br/>blind to the network"] -.-> EX
+    I4["pg_stat_activity wait events:<br/>sampled: what each session<br/>is waiting for now"] -.-> WT
 
     classDef inst fill:#eef2ff,stroke:#4338ca,color:#1e1b4b
     classDef app fill:#fefce8,stroke:#a16207,color:#422006

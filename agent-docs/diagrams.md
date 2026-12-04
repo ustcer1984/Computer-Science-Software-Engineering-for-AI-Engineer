@@ -49,6 +49,20 @@ Use the Read tool on the SVG/PNG (it renders images visually) to inspect it; if 
 wrong, fix the source (simplify the graph, shorten labels, bump font size, switch tools)
 and re-render until it's clean. **Do not commit a diagram you haven't looked at.**
 
+> **Judge font size at GitHub's column width, not at the image's own size.** *(Owner, 2026-12-04, on
+> M03 Ch4 §1: "Many figures have problem of small fonts.")* GitHub shows an image at its natural width
+> but caps it at the ~880 px article column, so a wide figure is **shrunk** and its text shrinks with it
+> (a 14-in matplotlib figure with 9-pt labels showed up at ~7 px; a wide `flowchart LR` likewise).
+> Looking at the SVG on its own hides this. Rules:
+> - **matplotlib:** total width ≤ 10.5 in (matplotlib SVG is in pt, so ≈ 1,000 px → shown at ~0.9×);
+>   every text ≥ 13 pt (set `font.size` 14, tick/legend 13 in `rcParams`; don't pass smaller
+>   per-call `fontsize`). **Stack multi-panel figures vertically** (`subplots(n, 1)`) instead of side
+>   by side. Put a long legend below the axes rather than over data.
+> - **Mermaid:** prefer `flowchart TB` when an LR chain plus side nodes would exceed ~880 px; the
+>   render script pins the natural width, so check it in the SVG's root `width=`.
+> - **Check:** load the SVG in a page with an 880-px-wide body (`<img style="max-width:100%">`), next
+>   to a line of 16-px text, screenshot, and compare. Labels should read at roughly body-text size.
+
 > **Look at it in a BROWSER, not through cairosvg.** *(Found 2026-09-17 while preparing Econ E06 §3.)*
 > The Read tool cannot display an SVG directly, so the obvious move is to convert it with `cairosvg`
 > first — and for a **Mermaid** diagram that conversion is actively misleading. Mermaid renders with
