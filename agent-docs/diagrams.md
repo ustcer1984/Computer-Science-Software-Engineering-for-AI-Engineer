@@ -63,6 +63,8 @@ and re-render until it's clean. **Do not commit a diagram you haven't looked at.
 >   render script pins the natural width, so check it in the SVG's root `width=`.
 > - **Check:** load the SVG in a page with an 880-px-wide body (`<img style="max-width:100%">`), next
 >   to a line of 16-px text, screenshot, and compare. Labels should match body text: neither clearly smaller nor clearly larger.
+> - **Scope:** applies to figures made from 2026-12-04 on. The owner said not to revise earlier
+>   sections' figures (2026-12-04), so leave them as they are unless he asks.
 
 > **Look at it in a BROWSER, not through cairosvg.** *(Found 2026-09-17 while preparing Econ E06 §3.)*
 > The Read tool cannot display an SVG directly, so the obvious move is to convert it with `cairosvg`
