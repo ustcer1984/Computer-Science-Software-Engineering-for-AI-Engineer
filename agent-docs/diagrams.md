@@ -55,13 +55,14 @@ and re-render until it's clean. **Do not commit a diagram you haven't looked at.
 > (a 14-in matplotlib figure with 9-pt labels showed up at ~7 px; a wide `flowchart LR` likewise).
 > Looking at the SVG on its own hides this. Rules:
 > - **matplotlib:** total width ≤ 10.5 in (matplotlib SVG is in pt, so ≈ 1,000 px → shown at ~0.9×);
->   every text ≥ 13 pt (set `font.size` 14, tick/legend 13 in `rcParams`; don't pass smaller
->   per-call `fontsize`). **Stack multi-panel figures vertically** (`subplots(n, 1)`) instead of side
+>   text **≈ 12 pt** (`rcParams`: `font.size`/titles/axis labels 12, ticks/legend 11.5; don't pass
+>   per-call `fontsize`). That shows at ≈ body-text size (16 px). 14 pt was judged **too large** by the
+>   owner the same day ("make them similar to the text body font size"); 9 pt at 14 in was too small. **Stack multi-panel figures vertically** (`subplots(n, 1)`) instead of side
 >   by side. Put a long legend below the axes rather than over data.
 > - **Mermaid:** prefer `flowchart TB` when an LR chain plus side nodes would exceed ~880 px; the
 >   render script pins the natural width, so check it in the SVG's root `width=`.
 > - **Check:** load the SVG in a page with an 880-px-wide body (`<img style="max-width:100%">`), next
->   to a line of 16-px text, screenshot, and compare. Labels should read at roughly body-text size.
+>   to a line of 16-px text, screenshot, and compare. Labels should match body text: neither clearly smaller nor clearly larger.
 
 > **Look at it in a BROWSER, not through cairosvg.** *(Found 2026-09-17 while preparing Econ E06 §3.)*
 > The Read tool cannot display an SVG directly, so the obvious move is to convert it with `cairosvg`

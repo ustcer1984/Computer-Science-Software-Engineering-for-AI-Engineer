@@ -27,8 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "01-measure-data")
 INK, GREY, LIGHT = "#1b2430", "#64748b", "#cbd5e1"
 GREEN, BLUE, ORANGE, RED, PURPLE, TEAL = "#047857", "#1d4ed8", "#c2410c", "#b91c1c", "#7c3aed", "#0f766e"
-plt.rcParams.update({"font.size": 14, "axes.titlesize": 14, "axes.labelsize": 14, "xtick.labelsize": 13,
-                     "ytick.labelsize": 13, "legend.fontsize": 13, "axes.edgecolor": GREY, "axes.labelcolor": INK, "xtick.color": INK,
+plt.rcParams.update({"font.size": 12, "axes.titlesize": 12, "axes.labelsize": 12, "xtick.labelsize": 11.5,
+                     "ytick.labelsize": 11.5, "legend.fontsize": 11.5, "axes.edgecolor": GREY, "axes.labelcolor": INK, "xtick.color": INK,
                      "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False,
                      "svg.fonttype": "path"})
 
